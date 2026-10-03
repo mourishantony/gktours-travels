@@ -1,9 +1,12 @@
 import Link from "next/link";
-import { CalendarCheck, Phone } from "lucide-react";
+import { CalendarCheck, MessageSquareText, Phone } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/BrandIcons";
 
 /** Desktop: floating round buttons. Mobile: sticky bottom action bar. */
-export function FloatingContactButtons({ callHref, whatsappUrl }: { callHref: string; whatsappUrl: string | null }) {
+export function FloatingContactButtons({ callHref, whatsappUrl, hasPhone }: { callHref: string; whatsappUrl: string | null; hasPhone: boolean }) {
+  // Mobile bar shows only actions that work: Call / WhatsApp when configured, else a contact-form shortcut.
+  const cols = 1 + (hasPhone ? 1 : 0) + (whatsappUrl ? 1 : 0) + (!hasPhone && !whatsappUrl ? 1 : 0);
+  const btn = "flex h-12 min-w-0 items-center justify-center gap-2 rounded-xl px-2 text-sm font-semibold";
   return (
     <>
       <div className="fixed right-6 bottom-6 z-40 hidden flex-col gap-3 md:flex">
@@ -36,22 +39,26 @@ export function FloatingContactButtons({ callHref, whatsappUrl }: { callHref: st
 
       <nav
         aria-label="Quick contact"
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 gap-2 border-t border-ink-100 bg-white/95 p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-lg md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 grid gap-2 border-t border-ink-100 bg-white/95 p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_-16px_rgb(14_24_52/0.3)] backdrop-blur-lg md:hidden"
+        style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
       >
-        <a href={callHref} className="flex h-12 items-center justify-center gap-2 rounded-xl bg-ink-900 text-sm font-semibold text-white">
-          <Phone className="size-4" aria-hidden="true" /> Call now
-        </a>
-        {whatsappUrl ? (
-          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center justify-center gap-2 rounded-xl bg-whatsapp text-sm font-semibold text-white">
-            <WhatsAppIcon className="size-5" /> WhatsApp
+        {hasPhone && (
+          <a href={callHref} className={`${btn} bg-ink-900 text-white`}>
+            <Phone className="size-4 shrink-0" aria-hidden="true" /> Call
           </a>
-        ) : (
-          <Link href="/#contact" className="flex h-12 items-center justify-center gap-2 rounded-xl border border-ink-200 text-sm font-semibold text-ink-900">
-            Message
+        )}
+        {whatsappUrl && (
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={`${btn} bg-whatsapp text-white`}>
+            <WhatsAppIcon className="size-5 shrink-0" /> WhatsApp
+          </a>
+        )}
+        {!hasPhone && !whatsappUrl && (
+          <Link href="/#contact" className={`${btn} border border-ink-200 text-ink-900`}>
+            <MessageSquareText className="size-4 shrink-0" aria-hidden="true" /> Message us
           </Link>
         )}
-        <Link href="/book" className="flex h-12 items-center justify-center gap-2 rounded-xl bg-saffron-500 text-sm font-semibold text-ink-950">
-          <CalendarCheck className="size-4" aria-hidden="true" /> Book
+        <Link href="/book" className={`${btn} bg-saffron-500 text-ink-950`}>
+          <CalendarCheck className="size-4 shrink-0" aria-hidden="true" /> Book a ride
         </Link>
       </nav>
     </>

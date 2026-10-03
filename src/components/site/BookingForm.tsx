@@ -101,7 +101,7 @@ export function BookingForm({
       action={action}
       onSubmit={onSubmit}
       noValidate
-      className={cn("rounded-4xl bg-white p-6 shadow-lift sm:p-8", className)}
+      className={cn("rounded-3xl bg-white p-5 shadow-lift sm:rounded-4xl sm:p-8", className)}
       aria-label="Booking request"
     >
       <input type="hidden" name="kind" value="booking" />
@@ -120,9 +120,9 @@ export function BookingForm({
 
       <fieldset>
         <legend className="text-sm font-semibold text-ink-800">Trip type</legend>
-        <div className="mt-2 flex flex-wrap gap-2">
+        <div className="mt-2 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
           {TRIP_TYPES.map((t) => (
-            <label key={t.value} className="cursor-pointer">
+            <label key={t.value} className="flex cursor-pointer sm:inline-flex">
               <input
                 type="radio"
                 name="tripType"
@@ -131,7 +131,7 @@ export function BookingForm({
                 onChange={() => setTripType(t.value)}
                 className="peer sr-only"
               />
-              <span className="inline-flex rounded-full border border-ink-200 px-3.5 py-2 text-sm font-medium text-ink-700 transition-all peer-checked:border-ink-900 peer-checked:bg-ink-900 peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-saffron-200 hover:border-ink-400">
+              <span className="flex w-full items-center justify-center rounded-full border border-ink-200 px-3 py-2.5 text-center text-[0.82rem] leading-tight font-medium sm:w-auto sm:px-3.5 sm:py-2 sm:text-sm text-ink-700 transition-all peer-checked:border-ink-900 peer-checked:bg-ink-900 peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-saffron-200 hover:border-ink-400">
                 {t.label}
               </span>
             </label>
@@ -140,11 +140,11 @@ export function BookingForm({
         {errors.tripType && <p className="mt-1.5 text-xs font-medium text-red-600">{errors.tripType}</p>}
       </fieldset>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        <Field id={id("pickup")} label="Pickup location" required error={errors.pickup}>
+      <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-4 sm:gap-4">
+        <Field id={id("pickup")} label="Pickup location" required error={errors.pickup} className="col-span-2 sm:col-span-1">
           <input {...aria("pickup")} defaultValue={defaults.pickup} autoComplete="street-address" placeholder="e.g. Gandhipuram, Coimbatore" className={inputClass(!!errors.pickup)} maxLength={120} />
         </Field>
-        <Field id={id("drop")} label={tripType === "local" ? "Drop location (optional)" : "Drop location"} required={tripType !== "local"} error={errors.drop}>
+        <Field id={id("drop")} label={tripType === "local" ? "Drop location (optional)" : "Drop location"} required={tripType !== "local"} error={errors.drop} className="col-span-2 sm:col-span-1">
           <input {...aria("drop")} defaultValue={defaults.drop} placeholder={tripType === "airport" ? "Hotel / area" : "e.g. Ooty"} className={inputClass(!!errors.drop)} maxLength={120} />
         </Field>
         <Field id={id("travelDate")} label="Travel date" required error={errors.travelDate}>
@@ -153,12 +153,7 @@ export function BookingForm({
         <Field id={id("travelTime")} label="Pickup time" required error={errors.travelTime}>
           <input {...aria("travelTime")} type="time" defaultValue={defaults.travelTime} className={inputClass(!!errors.travelTime)} />
         </Field>
-        {NEEDS_RETURN.has(tripType) && (
-          <Field id={id("returnDate")} label="Return date" error={errors.returnDate} hint="Leave empty for one-way or same-day trips">
-            <input {...aria("returnDate")} type="date" min={minDate} defaultValue={defaults.returnDate} className={inputClass(!!errors.returnDate)} />
-          </Field>
-        )}
-        <Field id={id("vehicle")} label="Vehicle" error={errors.vehicle}>
+        <Field id={id("vehicle")} label="Vehicle" error={errors.vehicle} className="col-span-2 sm:col-span-1">
           <div className="relative">
           <select {...aria("vehicle")} defaultValue={defaults.vehicle ?? ""} className={inputClass(!!errors.vehicle, "appearance-none pr-10")}>
             <option value="">Suggest a vehicle for me</option>
@@ -172,7 +167,12 @@ export function BookingForm({
           <ChevronDown className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-ink-400" aria-hidden="true" />
           </div>
         </Field>
-        <Field id={id("passengers")} label="Passengers" error={errors.passengers}>
+        {NEEDS_RETURN.has(tripType) && (
+          <Field id={id("returnDate")} label="Return (optional)" error={errors.returnDate}>
+            <input {...aria("returnDate")} type="date" min={minDate} defaultValue={defaults.returnDate} className={inputClass(!!errors.returnDate)} />
+          </Field>
+        )}
+        <Field id={id("passengers")} label="Passengers" error={errors.passengers} className={NEEDS_RETURN.has(tripType) ? "" : "col-span-2 sm:col-span-1"}>
           <input {...aria("passengers")} type="number" inputMode="numeric" min={1} max={60} defaultValue={defaults.passengers} placeholder="e.g. 4" className={inputClass(!!errors.passengers)} />
         </Field>
       </div>
@@ -198,12 +198,12 @@ export function BookingForm({
         </p>
       )}
 
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-ink-500">We&apos;ll call you to confirm before anything is booked.</p>
+      <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-center text-xs text-ink-500 sm:text-left">We&apos;ll call you to confirm before anything is booked.</p>
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-saffron-500 px-8 font-semibold text-ink-950 shadow-glow transition-all hover:-translate-y-0.5 hover:bg-saffron-400 disabled:translate-y-0 disabled:opacity-70"
+          className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-full bg-saffron-500 px-8 sm:w-auto font-semibold text-ink-950 shadow-glow transition-all hover:-translate-y-0.5 hover:bg-saffron-400 disabled:translate-y-0 disabled:opacity-70"
         >
           {pending ? <Spinner /> : <Send className="size-4" aria-hidden="true" />}
           {pending ? "Sending…" : "Request booking"}

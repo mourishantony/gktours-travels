@@ -18,8 +18,8 @@ export function Footer({ settings }: { settings: SiteSettings }) {
     <footer className="relative overflow-hidden bg-ink-950 pb-24 text-ink-200 md:pb-0">
       <div className="pointer-events-none absolute -top-40 -right-40 size-[28rem] rounded-full bg-saffron-500/10 blur-3xl" aria-hidden="true" />
 
-      <div className="container-x relative grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr] lg:py-20">
-        <div className="max-w-sm">
+      <div className="container-x relative grid grid-cols-2 gap-x-6 gap-y-10 py-14 sm:gap-12 sm:py-16 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr] lg:py-20">
+        <div className="col-span-2 max-w-sm lg:col-span-1">
           <Logo tone="light" />
           <p className="mt-5 text-sm leading-relaxed text-ink-300">
             Cab and travel services from Coimbatore — local hourly cabs, outstation trips, airport transfers, corporate travel and private-cab tour packages across South India.
@@ -74,7 +74,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
           </ul>
         </div>
 
-        <div>
+        <div className="col-span-2 lg:col-span-1">
           <h2 className="font-sans text-xs font-semibold tracking-[0.2em] text-white uppercase">Get in touch</h2>
           <ul className="mt-5 space-y-4 text-sm">
             {hasPhone && (
@@ -108,9 +108,9 @@ export function Footer({ settings }: { settings: SiteSettings }) {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-x flex flex-col gap-3 py-6 text-xs text-ink-400 sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-x flex flex-col gap-2 py-6 text-xs text-ink-400 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} GK Tours &amp; Travels. All rights reserved.</p>
-          <p className="flex gap-4">
+          <p className="flex flex-wrap gap-x-4 gap-y-1">
             <span>Doorstep pickup &amp; drop across Tamil Nadu</span>
             <Link href="/credits" className="underline-offset-4 hover:text-saffron-300 hover:underline">
               Photo credits

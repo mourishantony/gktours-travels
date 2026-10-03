@@ -50,7 +50,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <Navbar callHref={links.callHref} whatsappUrl={links.whatsappUrl} phoneLabel={links.hasPhone ? settings.phone : "Call us"} />
       <main id="main">{children}</main>
       <Footer settings={settings} />
-      <FloatingContactButtons callHref={links.callHref} whatsappUrl={links.whatsappUrl} />
+      <FloatingContactButtons callHref={links.callHref} whatsappUrl={links.whatsappUrl} hasPhone={links.hasPhone} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     </>
   );
