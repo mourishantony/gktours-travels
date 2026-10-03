@@ -3,7 +3,7 @@ import { cn } from "@/lib/format";
 
 export function inputClass(invalid?: boolean, className?: string) {
   return cn(
-    "block w-full rounded-2xl border bg-white px-4 py-3 text-[0.95rem] text-ink-950 placeholder:text-ink-400 transition-colors",
+    "block w-full min-w-0 rounded-2xl border bg-white px-3 py-3 text-[0.95rem] sm:px-4 text-ink-950 placeholder:text-ink-400 transition-colors",
     "focus:border-ink-900 focus:ring-4 focus:ring-saffron-200/60 focus:outline-none",
     invalid ? "border-red-400 bg-red-50/40" : "border-ink-200 hover:border-ink-300",
     className,
