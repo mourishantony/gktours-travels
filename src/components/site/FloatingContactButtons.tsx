@@ -25,16 +25,18 @@ export function FloatingContactButtons({ callHref, whatsappUrl, hasPhone }: { ca
             </span>
           </a>
         )}
-        <a
-          href={callHref}
-          aria-label="Call GK Tours & Travels"
-          className="group relative grid size-14 place-items-center rounded-full bg-ink-900 text-white shadow-lift transition-transform hover:scale-105"
-        >
-          <Phone className="size-6" aria-hidden="true" />
-          <span className="pointer-events-none absolute right-full mr-3 rounded-lg bg-ink-950 px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-white opacity-0 transition-opacity group-hover:opacity-100">
-            Call now
-          </span>
-        </a>
+        {hasPhone && (
+          <a
+            href={callHref}
+            aria-label="Call GK Tours & Travels"
+            className="group relative grid size-14 place-items-center rounded-full bg-ink-900 text-white shadow-lift transition-transform hover:scale-105"
+          >
+            <Phone className="size-6" aria-hidden="true" />
+            <span className="pointer-events-none absolute right-full mr-3 rounded-lg bg-ink-950 px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-white opacity-0 transition-opacity group-hover:opacity-100">
+              Call now
+            </span>
+          </a>
+        )}
       </div>
 
       <nav
