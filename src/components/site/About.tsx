@@ -8,7 +8,7 @@ export function About({ vehicleCount, routeCount }: { vehicleCount: number; rout
     <section id="about" className="overflow-hidden py-20 sm:py-28" aria-labelledby="about-title">
       <div className="container-x grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
         <Reveal className="relative">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-5xl sm:aspect-[5/5]">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-4xl sm:aspect-square sm:rounded-5xl">
             <Image
               src="/images/destinations/valparai.webp"
               alt="Hairpin bends on the ghat road to Valparai"
@@ -22,12 +22,12 @@ export function About({ vehicleCount, routeCount }: { vehicleCount: number; rout
               <Image src="/images/destinations/rameswaram.webp" alt="The pillared corridor of the Rameswaram temple" fill sizes="224px" className="object-cover" />
             </div>
           </div>
-          <div className="absolute top-6 -left-3 rounded-3xl bg-white px-5 py-4 shadow-lift sm:-left-8">
-            <p className="font-display text-3xl font-semibold text-ink-950">{routeCount}</p>
+          <div className="absolute top-4 left-4 rounded-2xl bg-white px-4 py-3 shadow-lift sm:top-6 sm:-left-8 sm:rounded-3xl sm:px-5 sm:py-4">
+            <p className="font-display text-2xl font-semibold text-ink-950 sm:text-3xl">{routeCount}</p>
             <p className="text-xs font-semibold text-ink-500">tour routes</p>
           </div>
-          <div className="absolute bottom-16 -left-3 rounded-3xl bg-ink-900 px-5 py-4 text-white shadow-lift sm:-left-8">
-            <p className="font-display text-3xl font-semibold text-saffron-300">{vehicleCount}</p>
+          <div className="absolute bottom-4 left-4 rounded-2xl bg-ink-900 px-4 py-3 text-white shadow-lift sm:bottom-16 sm:-left-8 sm:rounded-3xl sm:px-5 sm:py-4">
+            <p className="font-display text-2xl font-semibold text-saffron-300 sm:text-3xl">{vehicleCount}</p>
             <p className="text-xs font-semibold text-ink-200">vehicle options</p>
           </div>
         </Reveal>
@@ -64,7 +64,7 @@ export function About({ vehicleCount, routeCount }: { vehicleCount: number; rout
             ))}
           </ul>
 
-          <div className="mt-10 rounded-4xl border border-ink-100 bg-white p-5">
+          <div className="mt-8 rounded-3xl border border-ink-100 bg-white p-5 sm:mt-10 sm:rounded-4xl">
             <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-ink-500 uppercase">
               <MapPin className="size-4 text-saffron-500" aria-hidden="true" /> Where we travel
             </p>

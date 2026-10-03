@@ -35,8 +35,8 @@ export function FleetShowcase({ vehicles, whatsapp, syncHash = false }: { vehicl
   return (
     <div>
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div role="tablist" aria-label="Tariff type" className="no-scrollbar -mx-5 flex gap-1 overflow-x-auto px-5 sm:mx-0 sm:px-0">
-          <div className="flex gap-1 rounded-full bg-ink-50 p-1">
+        <div role="tablist" aria-label="Tariff type">
+          <div className="grid grid-cols-2 gap-1 rounded-3xl bg-ink-50 p-1 sm:flex sm:rounded-full">
             {TARIFF_TABS.map((t) => (
               <button
                 key={t.id}
@@ -47,16 +47,17 @@ export function FleetShowcase({ vehicles, whatsapp, syncHash = false }: { vehicl
                 aria-controls="fleet-panel"
                 onClick={() => setTab(t.id)}
                 className={cn(
-                  "rounded-full px-4 py-2.5 text-sm font-semibold whitespace-nowrap transition-all",
+                  "rounded-full px-3 py-2.5 text-[0.8rem] font-semibold whitespace-nowrap transition-all sm:px-4 sm:text-sm",
                   tab === t.id ? "bg-ink-900 text-white shadow-soft" : "text-ink-600 hover:text-ink-950",
                 )}
               >
-                {t.label}
+                <span className="sm:hidden">{t.short}</span>
+                <span className="hidden sm:inline">{t.label}</span>
               </button>
             ))}
           </div>
         </div>
-        <div className="flex flex-wrap gap-2" aria-label="Filter by seats">
+        <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:px-0" aria-label="Filter by seats">
           {SEAT_FILTERS.map((s) => (
             <button
               key={s.id}
@@ -64,7 +65,7 @@ export function FleetShowcase({ vehicles, whatsapp, syncHash = false }: { vehicl
               aria-pressed={seats === s.id}
               onClick={() => setSeats(s.id)}
               className={cn(
-                "rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors",
+                "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors",
                 seats === s.id ? "border-saffron-500 bg-saffron-50 text-saffron-700" : "border-ink-100 bg-white text-ink-600 hover:border-ink-300",
               )}
             >
@@ -74,15 +75,20 @@ export function FleetShowcase({ vehicles, whatsapp, syncHash = false }: { vehicl
         </div>
       </div>
 
-      <div id="fleet-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="mt-8">
+      <div id="fleet-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="mt-6 sm:mt-8">
         {visible.length ? (
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <>
+          <p className="mb-3 text-xs font-medium text-ink-500 sm:hidden">
+            {visible.length} vehicles · swipe to compare →
+          </p>
+          <ul className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
             {visible.map((v) => (
-              <li key={v.id}>
+              <li key={v.id} className="w-[84%] max-w-[22rem] shrink-0 snap-center sm:w-auto sm:max-w-none">
                 <VehicleCard vehicle={v} tab={tab} whatsapp={whatsapp} />
               </li>
             ))}
           </ul>
+          </>
         ) : (
           <p className="rounded-3xl border border-dashed border-ink-200 p-10 text-center text-ink-500">No vehicles match this filter for the selected tariff.</p>
         )}

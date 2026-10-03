@@ -98,10 +98,10 @@ export const AREAS_SERVED = [
 ];
 
 export const TARIFF_TABS = [
-  { id: "local", label: "Local · 10 hrs", short: "Local" },
-  { id: "outstation-day", label: "Outstation · per day", short: "Per day" },
-  { id: "outstation-km", label: "Outstation · per km", short: "Per km" },
-  { id: "airport", label: "Airport · one-way", short: "Airport" },
+  { id: "local", label: "Local · 10 hrs", short: "Local · 10 hrs" },
+  { id: "outstation-day", label: "Outstation · per day", short: "Outstation · day" },
+  { id: "outstation-km", label: "Outstation · per km", short: "Outstation · km" },
+  { id: "airport", label: "Airport · one-way", short: "Airport drop" },
 ] as const;
 
 export type TariffTab = (typeof TARIFF_TABS)[number]["id"];
