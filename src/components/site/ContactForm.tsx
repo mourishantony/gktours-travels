@@ -4,6 +4,7 @@ import { useActionState, useState, type FormEvent } from "react";
 import { CheckCircle2, ChevronDown, Send } from "lucide-react";
 import { submitBooking } from "@/actions/booking";
 import { Field, fieldAria, inputClass, Spinner } from "@/components/ui/form";
+import { WhatsAppIcon } from "@/components/ui/BrandIcons";
 import { readBookingForm, TRIP_TYPES, validateBooking, type FieldErrors, type FormState } from "@/lib/booking";
 
 export function ContactForm() {
@@ -25,6 +26,11 @@ export function ContactForm() {
         <p className="mt-2 text-ink-600">
           Thanks! Reference <strong>{state.reference}</strong> — we&apos;ll get back to you soon.
         </p>
+        {state.whatsappUrl && (
+          <a href={state.whatsappUrl} className="mt-6 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-whatsapp px-6 font-semibold text-white">
+            <WhatsAppIcon className="size-5" /> Continue on WhatsApp
+          </a>
+        )}
       </div>
     );
   }

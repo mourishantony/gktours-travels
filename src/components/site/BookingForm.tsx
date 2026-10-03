@@ -11,6 +11,7 @@ import { cn } from "@/lib/format";
 export type VehicleOption = { name: string; seats: number };
 
 const NEEDS_RETURN = new Set(["outstation-day", "outstation-km", "tour"]);
+const REDIRECT_DELAY_MS = 1500;
 
 function localToday() {
   const d = new Date();
@@ -42,8 +43,14 @@ export function BookingForm({
 
   const minDate = useToday();
 
+  // After the request is saved (admin inbox), hand the same details to WhatsApp.
   useEffect(() => {
-    if (state.status === "success") successRef.current?.focus();
+    if (state.status !== "success") return;
+    successRef.current?.focus();
+    const url = state.whatsappUrl;
+    if (!url) return;
+    const timer = window.setTimeout(() => window.location.assign(url), REDIRECT_DELAY_MS);
+    return () => window.clearTimeout(timer);
   }, [state]);
 
   const errors: FieldErrors = { ...(state.status === "error" ? state.fieldErrors : {}), ...clientErrors };
@@ -70,12 +77,20 @@ export function BookingForm({
         </span>
         <h3 className="mt-5 text-2xl font-semibold text-ink-950">Request received</h3>
         <p className="mt-2 text-ink-600">
-          Your reference is <strong className="text-ink-950">{state.reference}</strong>. Our team will call you shortly to confirm the vehicle and fare.
+          Your reference is <strong className="text-ink-950">{state.reference}</strong>.{" "}
+          {state.whatsappUrl
+            ? "Opening WhatsApp so you can send us the booking details…"
+            : "Our team will call you shortly to confirm the vehicle and fare."}
         </p>
-        <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+        {state.whatsappUrl && (
+          <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-whatsapp/10 px-4 py-2 text-sm font-medium text-whatsapp">
+            <Spinner /> Redirecting to WhatsApp
+          </p>
+        )}
+        <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
           {state.whatsappUrl && (
-            <a href={state.whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-whatsapp px-6 font-semibold text-white">
-              <WhatsAppIcon className="size-5" /> Continue on WhatsApp
+            <a href={state.whatsappUrl} className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-whatsapp px-6 font-semibold text-white">
+              <WhatsAppIcon className="size-5" /> Open WhatsApp
             </a>
           )}
           <button
@@ -193,9 +208,14 @@ export function BookingForm({
       </div>
 
       {serverError && !Object.keys(clientErrors).length && (
-        <p className="mt-5 rounded-2xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700" role="alert">
-          {serverError}
-        </p>
+        <div className="mt-5 rounded-2xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700" role="alert">
+          <p>{serverError}</p>
+          {state.status === "error" && state.whatsappUrl && (
+            <a href={state.whatsappUrl} className="mt-3 inline-flex h-11 items-center gap-2 rounded-full bg-whatsapp px-5 font-semibold text-white">
+              <WhatsAppIcon className="size-5" /> Send on WhatsApp instead
+            </a>
+          )}
+        </div>
       )}
 
       <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">

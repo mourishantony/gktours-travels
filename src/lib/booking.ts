@@ -110,31 +110,23 @@ function prettyTime(hhmm: string) {
 
 /** WhatsApp message sent from the customer to the business with the full booking details. */
 export function bookingSummary(v: BookingValues, businessName: string, reference?: string) {
-  const lines = [
-    `Hi ${businessName}, I would like to book a ride.`,
-    reference && `*Booking ref: ${reference}*`,
-    "",
-    v.packageRef && `Package: ${v.packageRef}`,
-    v.tripType && `Trip type: ${tripLabel(v.tripType)}`,
-    v.pickup && `Pickup: ${v.pickup}`,
-    v.drop && `Drop: ${v.drop}`,
-    v.travelDate && `Date: ${prettyDate(v.travelDate)}${v.travelTime ? ` at ${prettyTime(v.travelTime)}` : ""}`,
-    v.returnDate && `Return: ${prettyDate(v.returnDate)}`,
-    v.vehicle && `Vehicle: ${v.vehicle}`,
-    v.passengers && `Passengers: ${v.passengers}`,
-    "",
-    `Name: ${v.name}`,
-    `Phone: ${v.phone}`,
-    v.email && `Email: ${v.email}`,
-    v.message && `Notes: ${v.message}`,
+  // Blocks are separated by a blank line; empty optional fields are dropped.
+  const blocks = [
+    [`Hi ${businessName}, I would like to book a ride.`, reference && `*Booking ref: ${reference}*`],
+    [
+      v.packageRef && `Package: ${v.packageRef}`,
+      v.tripType && `Trip type: ${tripLabel(v.tripType)}`,
+      v.pickup && `Pickup: ${v.pickup}`,
+      v.drop && `Drop: ${v.drop}`,
+      v.travelDate && `Date: ${prettyDate(v.travelDate)}${v.travelTime ? ` at ${prettyTime(v.travelTime)}` : ""}`,
+      v.returnDate && `Return: ${prettyDate(v.returnDate)}`,
+      v.vehicle && `Vehicle: ${v.vehicle}`,
+      v.passengers && `Passengers: ${v.passengers}`,
+    ],
+    [`Name: ${v.name}`, `Phone: ${v.phone}`, v.email && `Email: ${v.email}`, v.message && `Notes: ${v.message}`],
   ];
-  return lines
-    .filter((l): l is string => typeof l === "string")
-    .join("
-")
-    .replace(/
-{3,}/g, "
-
-")
-    .trim();
+  return blocks
+    .map((block) => block.filter(Boolean).join("\n"))
+    .filter(Boolean)
+    .join("\n\n");
 }
