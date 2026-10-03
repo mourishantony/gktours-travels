@@ -34,7 +34,10 @@ export function Navbar({ callHref, whatsappUrl, phoneLabel }: { callHref: string
     document.documentElement.style.overflow = open ? "hidden" : "";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.documentElement.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
   }, [open]);
 
   const transparent = overHero && !scrolled && !open;
@@ -89,7 +92,7 @@ export function Navbar({ callHref, whatsappUrl, phoneLabel }: { callHref: string
           type="button"
           onClick={() => setOpen((v) => !v)}
           className={cn(
-            "relative z-10 grid size-11 place-items-center rounded-full xl:hidden",
+            "relative z-10 grid size-11 place-items-center rounded-full xl:hidden cursor-pointer touch-manipulation select-none",
             transparent ? "bg-white/10 text-white backdrop-blur" : "bg-ink-50 text-ink-900",
           )}
           aria-expanded={open}
@@ -108,7 +111,7 @@ export function Navbar({ callHref, whatsappUrl, phoneLabel }: { callHref: string
         id="mobile-menu"
         className={cn(
           "fixed inset-0 z-[45] overflow-y-auto overscroll-contain bg-white transition-[opacity,visibility] duration-300 xl:hidden",
-          open ? "visible opacity-100" : "invisible opacity-0",
+          open ? "visible opacity-100 pointer-events-auto" : "invisible opacity-0 pointer-events-none",
         )}
       >
         <div className="container-x flex min-h-full flex-col pt-24 pb-[max(2rem,env(safe-area-inset-bottom))]">
