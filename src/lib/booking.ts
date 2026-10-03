@@ -35,7 +35,7 @@ export type FieldErrors = Partial<Record<keyof BookingValues, string>>;
 export type FormState =
   | { status: "idle" }
   | { status: "success"; reference: string; whatsappUrl: string | null }
-  | { status: "error"; message: string; fieldErrors?: FieldErrors };
+  | { status: "error"; message: string; fieldErrors?: FieldErrors; whatsappUrl?: string | null };
 
 export const LIMITS = { short: 120, long: 1500 } as const;
 
@@ -97,18 +97,44 @@ export function tripLabel(value: string) {
 }
 
 /** Human-readable summary used for the WhatsApp hand-off message. */
-export function bookingSummary(v: BookingValues, reference: string, businessName: string) {
+function prettyDate(iso: string) {
+  const d = new Date(`${iso}T00:00:00`);
+  return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-IN", { weekday: "short", day: "2-digit", month: "short", year: "numeric" });
+}
+
+function prettyTime(hhmm: string) {
+  const [h, m] = hhmm.split(":").map(Number);
+  if (Number.isNaN(h) || Number.isNaN(m)) return hhmm;
+  return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
+}
+
+/** WhatsApp message sent from the customer to the business with the full booking details. */
+export function bookingSummary(v: BookingValues, businessName: string, reference?: string) {
   const lines = [
-    `Hi ${businessName}, I just sent booking request ${reference}.`,
+    `Hi ${businessName}, I would like to book a ride.`,
+    reference && `*Booking ref: ${reference}*`,
+    "",
     v.packageRef && `Package: ${v.packageRef}`,
-    v.tripType && `Trip: ${tripLabel(v.tripType)}`,
+    v.tripType && `Trip type: ${tripLabel(v.tripType)}`,
     v.pickup && `Pickup: ${v.pickup}`,
     v.drop && `Drop: ${v.drop}`,
-    v.travelDate && `Date: ${v.travelDate}${v.travelTime ? ` ${v.travelTime}` : ""}`,
-    v.returnDate && `Return: ${v.returnDate}`,
+    v.travelDate && `Date: ${prettyDate(v.travelDate)}${v.travelTime ? ` at ${prettyTime(v.travelTime)}` : ""}`,
+    v.returnDate && `Return: ${prettyDate(v.returnDate)}`,
     v.vehicle && `Vehicle: ${v.vehicle}`,
     v.passengers && `Passengers: ${v.passengers}`,
+    "",
     `Name: ${v.name}`,
+    `Phone: ${v.phone}`,
+    v.email && `Email: ${v.email}`,
+    v.message && `Notes: ${v.message}`,
   ];
-  return lines.filter(Boolean).join("\n");
+  return lines
+    .filter((l): l is string => typeof l === "string")
+    .join("
+")
+    .replace(/
+{3,}/g, "
+
+")
+    .trim();
 }

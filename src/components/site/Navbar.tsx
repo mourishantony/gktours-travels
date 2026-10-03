@@ -40,6 +40,7 @@ export function Navbar({ callHref, whatsappUrl, phoneLabel }: { callHref: string
   const transparent = overHero && !scrolled && !open;
 
   return (
+    <>
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
@@ -99,31 +100,34 @@ export function Navbar({ callHref, whatsappUrl, phoneLabel }: { callHref: string
         </button>
       </nav>
 
-      {/* Mobile sheet */}
+    </header>
+
+      {/* Mobile sheet — rendered outside <header>: the header's backdrop-filter would otherwise
+          become the containing block and trap this fixed overlay inside the header bar. */}
       <div
         id="mobile-menu"
         className={cn(
-          "fixed inset-0 top-0 bg-white transition-[opacity,visibility] duration-300 xl:hidden",
+          "fixed inset-0 z-[45] overflow-y-auto overscroll-contain bg-white transition-[opacity,visibility] duration-300 xl:hidden",
           open ? "visible opacity-100" : "invisible opacity-0",
         )}
       >
-        <div className="container-x flex h-full flex-col pt-24 pb-8">
+        <div className="container-x flex min-h-full flex-col pt-24 pb-[max(2rem,env(safe-area-inset-bottom))]">
           <ul className="flex flex-col divide-y divide-ink-100">
             {NAV_LINKS.map((l, i) => (
               <li key={l.href} className={cn("transition-all duration-500", open ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0")} style={{ transitionDelay: open ? `${60 + i * 40}ms` : "0ms" }}>
-                <Link href={l.href} onClick={() => setOpen(false)} className="flex items-center justify-between py-4 font-display text-2xl text-ink-950">
+                <Link href={l.href} onClick={() => setOpen(false)} className="flex items-center justify-between py-3.5 font-display text-2xl text-ink-950">
                   {l.label}
                   <span className="text-saffron-500" aria-hidden="true">→</span>
                 </Link>
               </li>
             ))}
           </ul>
-          <div className="mt-auto grid gap-3">
+          <div className="mt-auto grid gap-3 pt-8">
             <Link href="/book" onClick={() => setOpen(false)} className={buttonClass("primary", "lg")}>
               Book your ride
             </Link>
             <div className="grid grid-cols-2 gap-3">
-              <a href={callHref} className={buttonClass("dark", "lg")}>
+              <a href={callHref} onClick={() => setOpen(false)} className={buttonClass("dark", "lg")}>
                 <Phone className="size-4" aria-hidden="true" /> Call
               </a>
               {whatsappUrl ? (
@@ -139,6 +143,6 @@ export function Navbar({ callHref, whatsappUrl, phoneLabel }: { callHref: string
           </div>
         </div>
       </div>
-    </header>
+    </>
   );
 }

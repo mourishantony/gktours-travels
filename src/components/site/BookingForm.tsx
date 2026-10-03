@@ -148,10 +148,10 @@ export function BookingForm({
           <input {...aria("drop")} defaultValue={defaults.drop} placeholder={tripType === "airport" ? "Hotel / area" : "e.g. Ooty"} className={inputClass(!!errors.drop)} maxLength={120} />
         </Field>
         <Field id={id("travelDate")} label="Travel date" required error={errors.travelDate}>
-          <input {...aria("travelDate")} type="date" min={minDate} defaultValue={defaults.travelDate} className={inputClass(!!errors.travelDate)} />
+          <input {...aria("travelDate")} type="date" min={minDate} defaultValue={defaults.travelDate} className={inputClass(!!errors.travelDate, undefined, true)} />
         </Field>
         <Field id={id("travelTime")} label="Pickup time" required error={errors.travelTime}>
-          <input {...aria("travelTime")} type="time" defaultValue={defaults.travelTime} className={inputClass(!!errors.travelTime)} />
+          <input {...aria("travelTime")} type="time" defaultValue={defaults.travelTime} className={inputClass(!!errors.travelTime, undefined, true)} />
         </Field>
         <Field id={id("vehicle")} label="Vehicle" error={errors.vehicle} className="col-span-2 sm:col-span-1">
           <div className="relative">
@@ -169,7 +169,7 @@ export function BookingForm({
         </Field>
         {NEEDS_RETURN.has(tripType) && (
           <Field id={id("returnDate")} label="Return (optional)" error={errors.returnDate}>
-            <input {...aria("returnDate")} type="date" min={minDate} defaultValue={defaults.returnDate} className={inputClass(!!errors.returnDate)} />
+            <input {...aria("returnDate")} type="date" min={minDate} defaultValue={defaults.returnDate} className={inputClass(!!errors.returnDate, undefined, true)} />
           </Field>
         )}
         <Field id={id("passengers")} label="Passengers" error={errors.passengers} className={NEEDS_RETURN.has(tripType) ? "" : "col-span-2 sm:col-span-1"}>
