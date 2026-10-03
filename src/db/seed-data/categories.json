@@ -1,0 +1,101 @@
+[
+ {
+  "slug": "one-day-tours",
+  "name": "One-Day Tours",
+  "kind": "tour",
+  "days": 1,
+  "summary": "Out in the morning, home by night — day trips to Ooty, Kodaikanal, Munnar and temple towns, with tolls, parking and driver charges already in the fare.",
+  "image": "/images/destinations/ooty.webp",
+  "sortOrder": 0
+ },
+ {
+  "slug": "two-day-tours",
+  "name": "Two-Day Tours",
+  "kind": "tour",
+  "days": 2,
+  "summary": "Weekend-sized escapes from Coimbatore, Tirupur and Madurai to Ooty, Kodaikanal, Munnar and Rameshwaram, travelling in your own private cab.",
+  "image": "/images/destinations/kodaikanal.webp",
+  "sortOrder": 1
+ },
+ {
+  "slug": "three-day-tours",
+  "name": "Three-Day Tours",
+  "kind": "tour",
+  "days": 3,
+  "summary": "Three-day road trips from Coimbatore and Tirupur through Ooty, Kodaikanal, Munnar, Coorg and the major temple circuits.",
+  "image": "/images/destinations/munnar.webp",
+  "sortOrder": 2
+ },
+ {
+  "slug": "four-day-tours",
+  "name": "Four-Day Tours",
+  "kind": "tour",
+  "days": 4,
+  "summary": "Four unhurried days across Ooty, Kodaikanal, Munnar, Mysore, Coorg and Alleppey, starting from Coimbatore in an all-inclusive private cab.",
+  "image": "/images/destinations/coorg.webp",
+  "sortOrder": 3
+ },
+ {
+  "slug": "five-day-tours",
+  "name": "Five-Day Tours",
+  "kind": "tour",
+  "days": 5,
+  "summary": "Five-day holidays from Coimbatore that mix hill stations, backwaters, beaches and temple circuits.",
+  "image": "/images/destinations/alleppey.webp",
+  "sortOrder": 4
+ },
+ {
+  "slug": "six-day-tours",
+  "name": "Six-Day Tours",
+  "kind": "tour",
+  "days": 6,
+  "summary": "Six-day journeys from Coimbatore across South India's hill stations, backwaters and heritage circuits.",
+  "image": "/images/destinations/wayanad.webp",
+  "sortOrder": 5
+ },
+ {
+  "slug": "seven-day-tours",
+  "name": "Seven-Day Tours",
+  "kind": "tour",
+  "days": 7,
+  "summary": "Week-long road trips from Coimbatore and Bangalore through South India's hill stations, beaches and temples.",
+  "image": "/images/destinations/mysore.webp",
+  "sortOrder": 6
+ },
+ {
+  "slug": "eight-day-tours",
+  "name": "Eight-Day Tours",
+  "kind": "tour",
+  "days": 8,
+  "summary": "Eight-day itineraries from Coimbatore that string together hill stations, backwaters and the coast.",
+  "image": "/images/destinations/kanyakumari.webp",
+  "sortOrder": 7
+ },
+ {
+  "slug": "nine-day-tours",
+  "name": "Nine-Day Tours",
+  "kind": "tour",
+  "days": 9,
+  "summary": "Nine-day, multi-state road expeditions from Bangalore covering hill stations, palaces and temples.",
+  "image": "/images/destinations/hampi.webp",
+  "sortOrder": 8
+ },
+ {
+  "slug": "navagraha-temple-tour",
+  "name": "Navagraha Temple Tour",
+  "kind": "temple",
+  "days": 2,
+  "summary": "All nine Navagraha (planetary) temples in two days from Coimbatore, with an all-inclusive private cab.",
+  "image": "/images/destinations/thanjavur.webp",
+  "sortOrder": 9
+ },
+ {
+  "slug": "pilgrimage-tours",
+  "name": "Pilgrimage Tours",
+  "kind": "temple",
+  "days": null,
+  "summary": "Temple yatras across South India from Coimbatore, priced as all-inclusive private cab fares.",
+  "image": "/images/destinations/madurai.webp",
+  "sortOrder": 10
+ }
+]

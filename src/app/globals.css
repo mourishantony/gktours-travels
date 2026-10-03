@@ -1,26 +1,152 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ---------------------------------------------------------------------------
+   GK Tours & Travels — design tokens
+   Palette: deep "night-route" indigo + saffron accent + warm sand neutrals.
+--------------------------------------------------------------------------- */
+@theme {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-ink-50: #f2f5fb;
+  --color-ink-100: #e1e7f4;
+  --color-ink-200: #c3cee8;
+  --color-ink-300: #93a5d0;
+  --color-ink-400: #5f78b0;
+  --color-ink-500: #3d5793;
+  --color-ink-600: #2c4278;
+  --color-ink-700: #213460;
+  --color-ink-800: #172548;
+  --color-ink-900: #0e1834;
+  --color-ink-950: #070e22;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-saffron-50: #fff8ec;
+  --color-saffron-100: #ffedcc;
+  --color-saffron-200: #ffd894;
+  --color-saffron-300: #ffc05c;
+  --color-saffron-400: #ffa82e;
+  --color-saffron-500: #f58d0b;
+  --color-saffron-600: #d96d04;
+  --color-saffron-700: #b44f08;
+  --color-saffron-800: #923e0e;
+
+  --color-sand-50: #fcfaf6;
+  --color-sand-100: #f7f2e9;
+  --color-sand-200: #ede4d4;
+  --color-sand-300: #ddcfb7;
+
+  --color-whatsapp: #1fa855;
+
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.5rem;
+
+  --shadow-soft: 0 1px 2px rgb(14 24 52 / 0.04), 0 8px 24px -8px rgb(14 24 52 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(14 24 52 / 0.06), 0 24px 48px -16px rgb(14 24 52 / 0.25);
+  --shadow-glow: 0 10px 30px -10px rgb(245 141 11 / 0.6);
+
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-sand-50 font-sans text-ink-900 antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight text-balance;
+    font-optical-sizing: auto;
+  }
+  ::selection {
+    @apply bg-saffron-200 text-ink-950;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-saffron-500;
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.6;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-saffron-600 uppercase;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-6 bg-current;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* Scroll reveal (toggled by <Reveal />). Only hides content once JS is running. */
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  .route-line {
+    background-image: linear-gradient(90deg, currentColor 50%, transparent 0);
+    background-size: 10px 2px;
+    background-repeat: repeat-x;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

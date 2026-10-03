@@ -1,0 +1,56 @@
+[
+ {
+  "title": "Ooty — hills & tea gardens",
+  "alt": "Ooty: hills & tea gardens",
+  "image": "/images/destinations/ooty.webp",
+  "sortOrder": 0
+ },
+ {
+  "title": "Kodaikanal — lake & hills",
+  "alt": "Kodaikanal: lake & hills",
+  "image": "/images/destinations/kodaikanal.webp",
+  "sortOrder": 1
+ },
+ {
+  "title": "Munnar — tea plantations",
+  "alt": "Munnar: tea plantations",
+  "image": "/images/destinations/munnar.webp",
+  "sortOrder": 2
+ },
+ {
+  "title": "Valparai — hairpin-bend views",
+  "alt": "Valparai: hairpin-bend views",
+  "image": "/images/destinations/valparai.webp",
+  "sortOrder": 3
+ },
+ {
+  "title": "Wayanad — nature escape",
+  "alt": "Wayanad: nature escape",
+  "image": "/images/destinations/wayanad.webp",
+  "sortOrder": 4
+ },
+ {
+  "title": "Rameswaram temple",
+  "alt": "Rameswaram temple",
+  "image": "/images/destinations/rameswaram.webp",
+  "sortOrder": 5
+ },
+ {
+  "title": "Guruvayur temple",
+  "alt": "Guruvayur temple",
+  "image": "/images/destinations/guruvayur.webp",
+  "sortOrder": 6
+ },
+ {
+  "title": "Sabarimala pilgrimage",
+  "alt": "Sabarimala pilgrimage",
+  "image": "/images/destinations/sabarimala.webp",
+  "sortOrder": 7
+ },
+ {
+  "title": "Yercaud hill station",
+  "alt": "Yercaud hill station",
+  "image": "/images/destinations/yercaud.webp",
+  "sortOrder": 8
+ }
+]

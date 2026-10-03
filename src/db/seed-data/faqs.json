@@ -1,0 +1,27 @@
+[
+ {
+  "question": "What types of vehicles do you provide?",
+  "answer": "We run well-maintained 4-seater sedans (Swift Dzire, Toyota Etios), the Suzuki Ciaz luxury sedan, 7-seater SUVs (Innova, Innova Crysta, Innova Hycross, Xylo) and 14 to 25-seater tempo travellers / coaches for larger groups.",
+  "sortOrder": 0
+ },
+ {
+  "question": "Do you provide tour guides for South India trips?",
+  "answer": "Please contact our team for tour guide options across South India destinations.",
+  "sortOrder": 1
+ },
+ {
+  "question": "Can I book a vehicle for local pickup and drop in Coimbatore?",
+  "answer": "Yes. We offer local hourly duty packages (8 and 10 hours) for pickup and drop within Coimbatore.",
+  "sortOrder": 2
+ },
+ {
+  "question": "How can I book a vehicle or tour package?",
+  "answer": "Book through the booking form on this website, call us, or message us on WhatsApp.",
+  "sortOrder": 3
+ },
+ {
+  "question": "Do you require advance booking?",
+  "answer": "Advance booking is recommended, especially for multi-day tour packages, though last-minute bookings are accommodated when possible.",
+  "sortOrder": 4
+ }
+]

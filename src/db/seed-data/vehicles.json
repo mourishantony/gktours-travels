@@ -1,0 +1,421 @@
+[
+ {
+  "slug": "swift-dzire",
+  "name": "Swift Dzire",
+  "category": "Sedan",
+  "bodyStyle": "sedan",
+  "ac": "ac",
+  "seats": 4,
+  "local": {
+   "price10h": 2650,
+   "freeKm": 80,
+   "extraHour": 300,
+   "extraKm": 13,
+   "has8h": true
+  },
+  "outstationKm": {
+   "minFare": 4600,
+   "minKmPerDay": 300,
+   "perKm": 13,
+   "driverBata": 400
+  },
+  "outstationDay": {
+   "perDay": 2800,
+   "rentPerDay": 2400,
+   "freeKmPerDay": 100,
+   "extraKm": 10
+  },
+  "airport": {
+   "fare": 900,
+   "routes": [
+    "Coimbatore Airport To Hotel",
+    "Coimbatore Airport To Anaikatty",
+    "Coimbatore Airport To Isha Yoga Center"
+   ]
+  },
+  "featured": true,
+  "sortOrder": 0
+ },
+ {
+  "slug": "toyota-etios",
+  "name": "Toyota Etios",
+  "category": "Sedan",
+  "bodyStyle": "sedan",
+  "ac": "ac",
+  "seats": 4,
+  "local": {
+   "price10h": 2650,
+   "freeKm": 80,
+   "extraHour": 300,
+   "extraKm": 13,
+   "has8h": true
+  },
+  "outstationKm": {
+   "minFare": 4600,
+   "minKmPerDay": 300,
+   "perKm": 13,
+   "driverBata": 400
+  },
+  "outstationDay": {
+   "perDay": 2800,
+   "rentPerDay": 2400,
+   "freeKmPerDay": 100,
+   "extraKm": 10
+  },
+  "airport": {
+   "fare": 900,
+   "routes": [
+    "Coimbatore Airport To Hotel",
+    "Coimbatore Airport To Anaikatty",
+    "Coimbatore Airport To Isha Yoga Center"
+   ]
+  },
+  "featured": false,
+  "sortOrder": 1
+ },
+ {
+  "slug": "suzuki-ciaz",
+  "name": "Suzuki Ciaz",
+  "category": "Luxury Sedan",
+  "bodyStyle": "sedan",
+  "ac": "ac",
+  "seats": 4,
+  "local": {
+   "price10h": 3400,
+   "freeKm": 80,
+   "extraHour": 400,
+   "extraKm": 13,
+   "has8h": true
+  },
+  "outstationKm": {
+   "minFare": 6000,
+   "minKmPerDay": 350,
+   "perKm": 16,
+   "driverBata": 400
+  },
+  "outstationDay": null,
+  "airport": null,
+  "featured": false,
+  "sortOrder": 2
+ },
+ {
+  "slug": "maruti-ertiga",
+  "name": "Maruti Ertiga",
+  "category": "MUV",
+  "bodyStyle": "suv",
+  "ac": "ac",
+  "seats": 6,
+  "local": {
+   "price10h": 3600,
+   "freeKm": 80,
+   "extraHour": 400,
+   "extraKm": 13,
+   "has8h": true
+  },
+  "outstationKm": {
+   "minFare": 6350,
+   "minKmPerDay": 350,
+   "perKm": 17,
+   "driverBata": 400
+  },
+  "outstationDay": null,
+  "airport": null,
+  "featured": true,
+  "sortOrder": 3
+ },
+ {
+  "slug": "toyota-innova",
+  "name": "Toyota Innova",
+  "category": "SUV",
+  "bodyStyle": "suv",
+  "ac": "unspecified",
+  "seats": 7,
+  "local": {
+   "price10h": 3600,
+   "freeKm": 80,
+   "extraHour": 300,
+   "extraKm": 14,
+   "has8h": true
+  },
+  "outstationKm": null,
+  "outstationDay": {
+   "perDay": 3800,
+   "rentPerDay": 3400,
+   "freeKmPerDay": 100,
+   "extraKm": 10
+  },
+  "airport": null,
+  "featured": false,
+  "sortOrder": 4
+ },
+ {
+  "slug": "innova-ac",
+  "name": "Innova A/C",
+  "category": "SUV",
+  "bodyStyle": "suv",
+  "ac": "ac",
+  "seats": 7,
+  "local": {
+   "price10h": 3600,
+   "freeKm": 100,
+   "extraHour": 300,
+   "extraKm": 15,
+   "has8h": true
+  },
+  "outstationKm": {
+   "minFare": 6850,
+   "minKmPerDay": 350,
+   "perKm": 18,
+   "driverBata": 400
+  },
+  "outstationDay": {
+   "perDay": 3900,
+   "rentPerDay": 3500,
+   "freeKmPerDay": 100,
+   "extraKm": 15
+  },
+  "airport": {
+   "fare": 1350,
+   "routes": [
+    "Coimbatore Airport To Hotel",
+    "Coimbatore Airport To Anaikatty",
+    "Coimbatore Airport To Isha Yoga Center"
+   ]
+  },
+  "featured": false,
+  "sortOrder": 5
+ },
+ {
+  "slug": "toyota-innova-crysta",
+  "name": "Toyota Innova Crysta",
+  "category": "Premium SUV",
+  "bodyStyle": "suv",
+  "ac": "unspecified",
+  "seats": 7,
+  "local": {
+   "price10h": 4500,
+   "freeKm": 80,
+   "extraHour": 500,
+   "extraKm": 15,
+   "has8h": false
+  },
+  "outstationKm": {
+   "minFare": 8400,
+   "minKmPerDay": 400,
+   "perKm": 20,
+   "driverBata": 400
+  },
+  "outstationDay": {
+   "perDay": 3800,
+   "rentPerDay": 3400,
+   "freeKmPerDay": 100,
+   "extraKm": 16
+  },
+  "airport": null,
+  "featured": false,
+  "sortOrder": 6
+ },
+ {
+  "slug": "innova-crysta-ac",
+  "name": "Innova Crysta A/C",
+  "category": "Premium SUV",
+  "bodyStyle": "suv",
+  "ac": "ac",
+  "seats": 7,
+  "local": {
+   "price10h": 4800,
+   "freeKm": 100,
+   "extraHour": 500,
+   "extraKm": 17,
+   "has8h": true
+  },
+  "outstationKm": null,
+  "outstationDay": {
+   "perDay": 5200,
+   "rentPerDay": 4800,
+   "freeKmPerDay": 100,
+   "extraKm": 16
+  },
+  "airport": {
+   "fare": 1650,
+   "routes": [
+    "Coimbatore Airport To Hotel",
+    "Coimbatore Airport To Anaikatty",
+    "Coimbatore Airport To Isha Yoga Center"
+   ]
+  },
+  "featured": true,
+  "sortOrder": 7
+ },
+ {
+  "slug": "innova-hycross",
+  "name": "Innova Hycross",
+  "category": "Luxury SUV",
+  "bodyStyle": "suv",
+  "ac": "ac",
+  "seats": 7,
+  "local": {
+   "price10h": 5300,
+   "freeKm": 80,
+   "extraHour": 500,
+   "extraKm": 25,
+   "has8h": true
+  },
+  "outstationKm": null,
+  "outstationDay": {
+   "perDay": 5400,
+   "rentPerDay": null,
+   "freeKmPerDay": 100,
+   "extraKm": 17
+  },
+  "airport": null,
+  "featured": false,
+  "sortOrder": 8
+ },
+ {
+  "slug": "force-urbania",
+  "name": "Force Urbania",
+  "category": "Van",
+  "bodyStyle": "van",
+  "ac": "unspecified",
+  "seats": 14,
+  "local": {
+   "price10h": 9000,
+   "freeKm": 80,
+   "extraHour": 1000,
+   "extraKm": 30,
+   "has8h": true
+  },
+  "outstationKm": null,
+  "outstationDay": {
+   "perDay": 9500,
+   "rentPerDay": 9000,
+   "freeKmPerDay": 100,
+   "extraKm": 30
+  },
+  "airport": null,
+  "featured": false,
+  "sortOrder": 9
+ },
+ {
+  "slug": "mahindra-xylo-ac",
+  "name": "Mahindra Xylo A/C",
+  "category": "SUV",
+  "bodyStyle": "suv",
+  "ac": "ac",
+  "seats": 7,
+  "local": {
+   "price10h": 3600,
+   "freeKm": 100,
+   "extraHour": 300,
+   "extraKm": 15,
+   "has8h": true
+  },
+  "outstationKm": {
+   "minFare": 6850,
+   "minKmPerDay": 350,
+   "perKm": 18,
+   "driverBata": 400
+  },
+  "outstationDay": {
+   "perDay": 3900,
+   "rentPerDay": 3500,
+   "freeKmPerDay": 100,
+   "extraKm": 15
+  },
+  "airport": {
+   "fare": 1350,
+   "routes": [
+    "Coimbatore Airport To Hotel",
+    "Coimbatore Airport To Anaikatty",
+    "Coimbatore Airport To Isha Yoga Center"
+   ]
+  },
+  "featured": false,
+  "sortOrder": 10
+ },
+ {
+  "slug": "tavera-ac",
+  "name": "Tavera A/C",
+  "category": "SUV",
+  "bodyStyle": "suv",
+  "ac": "ac",
+  "seats": 7,
+  "local": null,
+  "outstationKm": {
+   "minFare": 6850,
+   "minKmPerDay": 350,
+   "perKm": 18,
+   "driverBata": 400
+  },
+  "outstationDay": {
+   "perDay": 3900,
+   "rentPerDay": 3500,
+   "freeKmPerDay": 100,
+   "extraKm": 15
+  },
+  "airport": null,
+  "featured": false,
+  "sortOrder": 11
+ },
+ {
+  "slug": "tempo-traveller-non-ac",
+  "name": "Tempo Traveller (Non A/C)",
+  "category": "Mini Van",
+  "bodyStyle": "van",
+  "ac": "non-ac",
+  "seats": 14,
+  "local": {
+   "price10h": 5000,
+   "freeKm": 100,
+   "extraHour": 500,
+   "extraKm": 18,
+   "has8h": true
+  },
+  "outstationKm": null,
+  "outstationDay": null,
+  "airport": {
+   "fare": 4650,
+   "routes": [
+    "Coimbatore Airport To Isha Yoga Center"
+   ]
+  },
+  "featured": false,
+  "sortOrder": 12
+ },
+ {
+  "slug": "tempo-traveller-ac",
+  "name": "Tempo Traveller A/C",
+  "category": "Mini Van",
+  "bodyStyle": "van",
+  "ac": "ac",
+  "seats": 14,
+  "local": {
+   "price10h": 5200,
+   "freeKm": 100,
+   "extraHour": 500,
+   "extraKm": 19,
+   "has8h": true
+  },
+  "outstationKm": {
+   "minFare": 10850,
+   "minKmPerDay": 400,
+   "perKm": 25,
+   "driverBata": 500
+  },
+  "outstationDay": {
+   "perDay": 5500,
+   "rentPerDay": 5000,
+   "freeKmPerDay": 100,
+   "extraKm": 19
+  },
+  "airport": {
+   "fare": 4850,
+   "routes": [
+    "Coimbatore Airport To Isha Yoga Center"
+   ]
+  },
+  "featured": true,
+  "sortOrder": 13
+ }
+]
