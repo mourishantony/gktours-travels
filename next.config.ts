@@ -10,12 +10,16 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  // Allow accessing the Next.js dev server and its assets from mobile devices on local IP addresses
+  // Allow accessing the Next.js dev server and its assets from mobile devices and tunnels
   allowedDevOrigins: [
+    "*.devtunnels.ms",
+    "**.devtunnels.ms",
+    "*.inc1.devtunnels.ms",
     "*.*.*.*",
     "*.local",
     "*.lan",
     "localhost",
+    "127.0.0.1",
   ],
   poweredByHeader: false,
   // Dev-only "N" route indicator overlaps the mobile action bar; build errors still show.
@@ -28,7 +32,21 @@ const nextConfig: NextConfig = {
     // Admin image uploads (up to 8 MB each) are sent through server actions.
     serverActions: {
       bodySizeLimit: "10mb",
-      allowedOrigins: ["*.*.*.*", "*.local", "*.lan", "localhost"],
+      allowedOrigins: [
+        "localhost:3000",
+        "localhost:3001",
+        "localhost:3002",
+        "localhost",
+        "127.0.0.1:3000",
+        "127.0.0.1:3001",
+        "127.0.0.1",
+        "*.devtunnels.ms",
+        "**.devtunnels.ms",
+        "*.inc1.devtunnels.ms",
+        "*.*.*.*",
+        "*.local",
+        "*.lan",
+      ],
     },
   },
   async headers() {
