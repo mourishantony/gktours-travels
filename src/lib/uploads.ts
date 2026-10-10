@@ -1,5 +1,5 @@
 import "server-only";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import sharp from "sharp";
@@ -26,6 +26,13 @@ export async function saveImage(file: File): Promise<string> {
   const name = `${randomUUID()}.webp`;
   await writeFile(path.join(UPLOAD_DIR, name), output);
   return `/uploads/${name}`;
+}
+
+/** Delete a previously uploaded file (only /uploads/<uuid>.webp; bundled /images are never touched). */
+export async function removeUpload(url: string | null | undefined) {
+  const match = url?.match(/^\/uploads\/([a-f0-9-]{36}\.webp)$/);
+  if (!match) return;
+  await unlink(path.join(UPLOAD_DIR, match[1])).catch(() => undefined);
 }
 
 /**

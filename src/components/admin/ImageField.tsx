@@ -8,7 +8,22 @@ import { useFieldError } from "./AdminForm";
  * Image input: upload a file (converted to WebP on the server), paste a URL,
  * or keep the current image. Submits `<name>File` and `<name>` (URL/path).
  */
-export function ImageField({ name = "image", label = "Image", defaultValue, hint }: { name?: string; label?: string; defaultValue?: string | null; hint?: string }) {
+export function ImageField({
+  name = "image",
+  label = "Image",
+  defaultValue,
+  hint,
+  aspect = "4 / 3",
+  uploadLabel = "Upload image",
+}: {
+  name?: string;
+  label?: string;
+  defaultValue?: string | null;
+  hint?: string;
+  /** Preview frame — match the shape used on the website so the crop is visible before saving. */
+  aspect?: string;
+  uploadLabel?: string;
+}) {
   const [url, setUrl] = useState(defaultValue ?? "");
   const [preview, setPreview] = useState<string | null>(defaultValue || null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -22,7 +37,7 @@ export function ImageField({ name = "image", label = "Image", defaultValue, hint
     <div className="flex flex-col gap-2">
       <span className="text-sm font-semibold text-ink-800">{label}</span>
       <div className="flex flex-col gap-4 sm:flex-row">
-        <div className="relative grid aspect-[4/3] w-full shrink-0 place-items-center overflow-hidden rounded-xl border border-dashed border-ink-200 bg-sand-50 sm:w-48">
+        <div className="relative grid w-full shrink-0 place-items-center overflow-hidden rounded-xl border border-dashed border-ink-200 bg-sand-50 sm:w-60" style={{ aspectRatio: aspect }}>
           {preview ? (
             // eslint-disable-next-line @next/next/no-img-element -- local blob/remote previews
             <img src={preview} alt="" className="absolute inset-0 size-full object-cover" />
@@ -32,7 +47,7 @@ export function ImageField({ name = "image", label = "Image", defaultValue, hint
         </div>
         <div className="flex flex-1 flex-col gap-3">
           <label className="inline-flex w-fit cursor-pointer items-center gap-2 rounded-xl border border-ink-200 bg-white px-4 py-2 text-sm font-semibold text-ink-900 hover:border-ink-900">
-            <ImagePlus className="size-4" aria-hidden="true" /> Upload image
+            <ImagePlus className="size-4" aria-hidden="true" /> {uploadLabel}
             <input
               ref={fileRef}
               type="file"

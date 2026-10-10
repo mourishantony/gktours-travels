@@ -34,7 +34,8 @@
    ]
   },
   "featured": true,
-  "sortOrder": 0
+  "sortOrder": 0,
+  "image": "/images/vehicles/swift-dzire.webp"
  },
  {
   "slug": "toyota-etios",
@@ -71,7 +72,8 @@
    ]
   },
   "featured": false,
-  "sortOrder": 1
+  "sortOrder": 1,
+  "image": null
  },
  {
   "slug": "suzuki-ciaz",
@@ -96,7 +98,8 @@
   "outstationDay": null,
   "airport": null,
   "featured": false,
-  "sortOrder": 2
+  "sortOrder": 2,
+  "image": "/images/vehicles/suzuki-ciaz.webp"
  },
  {
   "slug": "maruti-ertiga",
@@ -121,7 +124,8 @@
   "outstationDay": null,
   "airport": null,
   "featured": true,
-  "sortOrder": 3
+  "sortOrder": 3,
+  "image": "/images/vehicles/maruti-ertiga.webp"
  },
  {
   "slug": "toyota-innova",
@@ -146,7 +150,8 @@
   },
   "airport": null,
   "featured": false,
-  "sortOrder": 4
+  "sortOrder": 4,
+  "image": null
  },
  {
   "slug": "innova-ac",
@@ -183,7 +188,8 @@
    ]
   },
   "featured": false,
-  "sortOrder": 5
+  "sortOrder": 5,
+  "image": null
  },
  {
   "slug": "toyota-innova-crysta",
@@ -213,7 +219,8 @@
   },
   "airport": null,
   "featured": false,
-  "sortOrder": 6
+  "sortOrder": 6,
+  "image": "/images/vehicles/innova-crysta.webp"
  },
  {
   "slug": "innova-crysta-ac",
@@ -245,7 +252,8 @@
    ]
   },
   "featured": true,
-  "sortOrder": 7
+  "sortOrder": 7,
+  "image": "/images/vehicles/innova-crysta.webp"
  },
  {
   "slug": "innova-hycross",
@@ -270,7 +278,8 @@
   },
   "airport": null,
   "featured": false,
-  "sortOrder": 8
+  "sortOrder": 8,
+  "image": "/images/vehicles/innova-hycross.webp"
  },
  {
   "slug": "force-urbania",
@@ -295,7 +304,8 @@
   },
   "airport": null,
   "featured": false,
-  "sortOrder": 9
+  "sortOrder": 9,
+  "image": "/images/vehicles/force-urbania.webp"
  },
  {
   "slug": "mahindra-xylo-ac",
@@ -332,7 +342,8 @@
    ]
   },
   "featured": false,
-  "sortOrder": 10
+  "sortOrder": 10,
+  "image": "/images/vehicles/mahindra-xylo-ac.webp"
  },
  {
   "slug": "tavera-ac",
@@ -356,7 +367,8 @@
   },
   "airport": null,
   "featured": false,
-  "sortOrder": 11
+  "sortOrder": 11,
+  "image": "/images/vehicles/tavera-ac.webp"
  },
  {
   "slug": "tempo-traveller-non-ac",
@@ -381,7 +393,8 @@
    ]
   },
   "featured": false,
-  "sortOrder": 12
+  "sortOrder": 12,
+  "image": "/images/vehicles/tempo-traveller.webp"
  },
  {
   "slug": "tempo-traveller-ac",
@@ -416,6 +429,7 @@
    ]
   },
   "featured": true,
-  "sortOrder": 13
+  "sortOrder": 13,
+  "image": "/images/vehicles/tempo-traveller.webp"
  }
 ]

@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CheckCircle2, Clock3, MapPin, Phone, Sparkles } from "lucide-react";
 import { PageHeader } from "@/components/site/PageHeader";
-import { FareList } from "@/components/site/FareList";
+import { FareList, type FareVehicleMedia } from "@/components/site/FareList";
 import { BookingForm } from "@/components/site/BookingForm";
 import { TourRouteCard } from "@/components/site/TourRouteCard";
 import { durationLabel } from "@/components/site/CategoryCard";
 import { WhatsAppIcon } from "@/components/ui/BrandIcons";
-import { getAllTourParams, getSettings, getTour, getToursByCategory } from "@/lib/data";
+import { getAllTourParams, getSettings, getTour, getToursByCategory, getVehicles } from "@/lib/data";
 import { tourStartingPrice } from "@/lib/data-utils";
 import { contactLinks } from "@/lib/contact";
 import { destinationImage } from "@/lib/destinations";
@@ -37,7 +37,8 @@ export default async function RoutePage({ params }: PageProps<"/tours/[category]
   const found = await getTour(category, route);
   if (!found) notFound();
   const { tour, category: cat } = found;
-  const [settings, siblings] = await Promise.all([getSettings(), getToursByCategory(cat.id)]);
+  const [settings, siblings, fleet] = await Promise.all([getSettings(), getToursByCategory(cat.id), getVehicles()]);
+  const fareVehicles: FareVehicleMedia = Object.fromEntries(fleet.map((v) => [v.id, { image: v.image, bodyStyle: v.bodyStyle }]));
   const links = contactLinks(settings, `Hi, I'm interested in the "${tour.title}" package (${cat.name}).`);
   const price = tourStartingPrice(tour);
   const image = tour.image || destinationImage(tour.title, tour.highlights.join(" "));
@@ -113,7 +114,7 @@ export default async function RoutePage({ params }: PageProps<"/tours/[category]
               </h2>
               <p className="mt-2 text-ink-600">Fixed fares per vehicle — every fare includes fuel, tolls and driver allowance.</p>
               <div className="mt-6">
-                <FareList fares={tour.fares} formSelectId="route-vehicle" whatsapp={settings.whatsapp} tourTitle={tour.title} />
+                <FareList fares={tour.fares} formSelectId="route-vehicle" whatsapp={settings.whatsapp} tourTitle={tour.title} vehicles={fareVehicles} />
               </div>
             </section>
           )}

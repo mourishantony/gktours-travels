@@ -47,8 +47,14 @@ export function VehicleForm({ vehicle }: { vehicle?: Vehicle }) {
         </div>
       </FormSection>
 
-      <FormSection title="Photo">
-        <ImageField defaultValue={v?.image} hint="Optional. Without a photo, a clean illustration is shown. Landscape images work best." />
+      <FormSection title="Vehicle photo" description="Shown on the vehicle card, fleet page and tour fare cards. Without a photo, an illustration is shown.">
+        <ImageField
+          label="Photo"
+          aspect="16 / 10"
+          uploadLabel={v?.image ? "Replace photo" : "Upload photo"}
+          defaultValue={v?.image}
+          hint="Landscape photo with the whole vehicle in view works best — the preview shows the exact 16:10 frame used on the website. JPG, PNG, WebP or AVIF up to 8 MB; optimised automatically."
+        />
       </FormSection>
 
       <div className="space-y-4">

@@ -25,7 +25,7 @@ import {
   type ActionState,
 } from "@/lib/admin-actions";
 import { slugify } from "@/lib/format";
-import { resolveImageField } from "@/lib/uploads";
+import { removeUpload, resolveImageField } from "@/lib/uploads";
 
 /* ================================ Vehicles ================================ */
 
@@ -117,20 +117,25 @@ export async function saveVehicle(id: number | null, _prev: ActionState, form: F
   await requireAdmin();
   const parsed = await parseVehicle(form);
   if ("error" in parsed) return parsed.error;
+  const [previous] = id ? await db.select({ image: vehicles.image }).from(vehicles).where(eq(vehicles.id, parseId(id))).limit(1) : [];
   try {
     if (id) await db.update(vehicles).set({ ...parsed.data, updatedAt: new Date() }).where(eq(vehicles.id, parseId(id)));
     else await db.insert(vehicles).values(parsed.data);
   } catch (err) {
+    if (parsed.data.image !== previous?.image) await removeUpload(parsed.data.image); // discard the just-uploaded file
     if (isUniqueViolation(err)) return fail("Another vehicle already uses this slug.", { slug: "Slug must be unique." });
     throw err;
   }
+  // Photo replaced or removed → delete the old uploaded file.
+  if (previous?.image && previous.image !== parsed.data.image) await removeUpload(previous.image);
   revalidateSite();
   redirect(adminHref("/vehicles?saved=1"));
 }
 
 export async function deleteVehicle(id: number) {
   await requireAdmin();
-  await db.delete(vehicles).where(eq(vehicles.id, parseId(id)));
+  const [deleted] = await db.delete(vehicles).where(eq(vehicles.id, parseId(id))).returning({ image: vehicles.image });
+  await removeUpload(deleted?.image);
   revalidateSite();
   redirect(adminHref("/vehicles?deleted=1"));
 }
