@@ -35,7 +35,7 @@
   },
   "featured": true,
   "sortOrder": 0,
-  "image": "/images/vehicles/swift-dzire.webp"
+  "image": "/images/vehicles/swift-dzire-full.webp"
  },
  {
   "slug": "toyota-etios",
@@ -73,7 +73,7 @@
   },
   "featured": false,
   "sortOrder": 1,
-  "image": null
+  "image": "/images/vehicles/toyota-etios.webp"
  },
  {
   "slug": "suzuki-ciaz",
@@ -253,7 +253,7 @@
   },
   "featured": true,
   "sortOrder": 7,
-  "image": "/images/vehicles/innova-crysta.webp"
+  "image": "/images/vehicles/innova-crysta-ac.webp"
  },
  {
   "slug": "innova-hycross",
