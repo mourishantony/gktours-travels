@@ -151,7 +151,7 @@
   "airport": null,
   "featured": false,
   "sortOrder": 4,
-  "image": null
+  "image": "/images/vehicles/innova.webp"
  },
  {
   "slug": "innova-ac",
@@ -189,7 +189,7 @@
   },
   "featured": false,
   "sortOrder": 5,
-  "image": null
+  "image": "/images/vehicles/innova.webp"
  },
  {
   "slug": "toyota-innova-crysta",

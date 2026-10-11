@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function CreditsPage() {
   return (
     <>
-      <PageHeader title="Photo credits" intro="Destination photographs on this site are used under free licences from Wikimedia Commons. Thank you to the photographers." crumbs={[{ label: "Photo credits" }]} />
+      <PageHeader title="Photo credits" intro="These destination and vehicle photographs are used under free licences from Wikimedia Commons. Thank you to the photographers." crumbs={[{ label: "Photo credits" }]} />
       <section className="py-14 sm:py-20">
         <div className="container-x">
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -42,7 +42,7 @@ export default function CreditsPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-8 text-sm text-ink-500">Images have been resized and re-encoded for the web. Licences apply to the original works and these adaptations.</p>
+          <p className="mt-8 text-sm text-ink-500">Images have been resized, cropped or extended and re-encoded for the web. Licences apply to the original works and these adaptations.</p>
         </div>
       </section>
     </>
