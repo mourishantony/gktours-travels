@@ -7,6 +7,7 @@
 @theme {
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-script: var(--font-dancing), cursive;
 
   --color-ink-50: #f2f5fb;
   --color-ink-100: #e1e7f4;
@@ -36,6 +37,8 @@
   --color-sand-300: #ddcfb7;
 
   --color-whatsapp: #1fa855;
+  /* Logo red (the "K" in the GK mark) */
+  --color-brand-red: #c8161e;
 
   --radius-4xl: 2rem;
   --radius-5xl: 2.5rem;

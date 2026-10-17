@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Dancing_Script, Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import { SITE_URL } from "@/lib/site-url";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap", axes: ["opsz"] });
+// Logo tagline only ("Safe Journey, Happy Memories").
+const dancing = Dancing_Script({ subsets: ["latin"], weight: "600", variable: "--font-dancing", display: "swap" });
 
 const description =
   "GK Tours & Travels — cab and travel services from Coimbatore: local hourly cabs, outstation trips by day or km, airport transfers, corporate travel and 1 to 9-day South India tour packages.";
@@ -52,7 +54,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${jakarta.variable} ${fraunces.variable}`} suppressHydrationWarning>
+    <html lang="en-IN" className={`${jakarta.variable} ${fraunces.variable} ${dancing.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>

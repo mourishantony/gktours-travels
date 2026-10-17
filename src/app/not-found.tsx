@@ -6,7 +6,7 @@ export default function NotFound() {
     <main className="grid min-h-svh place-items-center bg-ink-950 px-6 text-center text-white">
       <div>
         <Link href="/" className="inline-block" aria-label="GK Tours & Travels — home">
-          <Logo tone="light" />
+          <Logo tone="light" layout="stacked" />
         </Link>
         <p className="mt-12 font-display text-8xl font-semibold text-saffron-400">404</p>
         <h1 className="mt-4 text-3xl font-semibold">This road doesn&apos;t lead anywhere</h1>

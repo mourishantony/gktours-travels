@@ -1,30 +1,72 @@
 import { cn } from "@/lib/format";
+import { LOGO_PATHS, LOGO_VIEWBOX, ROAD_DASH } from "./logo-paths";
 
-/** GK monogram: a road curving up toward a rising sun, set in a rounded tile. */
-export function LogoMark({ className }: { className?: string }) {
+type Tone = "dark" | "light";
+
+/** GK car mark: roofline + navy G + red road K. "light" swaps navy for white on dark backgrounds. */
+export function LogoMark({ className, tone = "dark" }: { className?: string; tone?: Tone }) {
   return (
-    <svg viewBox="0 0 48 48" aria-hidden="true" className={cn("shrink-0", className)}>
-      <rect width="48" height="48" rx="14" className="fill-ink-900" />
-      <circle cx="33" cy="15" r="6" className="fill-saffron-400" />
-      <path d="M6 40c9-2 15-6 19-12s9-9 17-10" fill="none" strokeWidth="5" strokeLinecap="round" className="stroke-saffron-500" />
-      <path d="M6 40c9-2 15-6 19-12s9-9 17-10" fill="none" strokeWidth="1.2" strokeDasharray="2.5 3" strokeLinecap="round" className="stroke-ink-900" />
-      <text x="8" y="23" fontFamily="var(--font-fraunces), Georgia, serif" fontWeight="700" fontSize="15" className="fill-white">
-        GK
-      </text>
+    <svg viewBox={LOGO_VIEWBOX} aria-hidden="true" className={cn("h-11 w-auto shrink-0", className)}>
+      <g className={tone === "light" ? "fill-white" : "fill-ink-900"}>
+        <path d={LOGO_PATHS.roof} />
+        <path d={LOGO_PATHS.window} />
+        <path d={LOGO_PATHS.g} />
+      </g>
+      <g className="fill-brand-red">
+        {LOGO_PATHS.k.map((d) => (
+          <path key={d} d={d} />
+        ))}
+      </g>
+      <path d={LOGO_PATHS.road} fill="none" className="stroke-white" {...ROAD_DASH} />
     </svg>
   );
 }
 
-export function Logo({ className, tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
+/** Double rule flanking the wordmark in the stacked logo. */
+function Rule({ className }: { className?: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <LogoMark className="size-10" />
-      <span className="flex flex-col leading-none">
-        <span className={cn("font-display text-[1.35rem] font-semibold tracking-tight", tone === "light" ? "text-white" : "text-ink-900")}>
-          GK <span className="text-saffron-500">Tours</span>
+    <span className={cn("flex w-7 flex-col gap-[3px]", className)} aria-hidden="true">
+      <span className="h-[2px] rounded-full bg-current" />
+      <span className="h-[2px] rounded-full bg-current" />
+    </span>
+  );
+}
+
+export function Logo({ className, tone = "dark", layout = "inline" }: { className?: string; tone?: Tone; layout?: "inline" | "stacked" }) {
+  const light = tone === "light";
+  const wordmark = (
+    <>
+      Tours <span className="text-brand-red">&amp;</span> Travels
+    </>
+  );
+
+  if (layout === "stacked") {
+    return (
+      <span className={cn("inline-flex flex-col items-center", className)}>
+        <LogoMark tone={tone} className="h-20" />
+        <span className={cn("mt-2 flex items-center gap-2.5", light ? "text-white" : "text-ink-900")}>
+          <Rule />
+          <span className="text-xl leading-none font-extrabold tracking-[0.04em] uppercase">{wordmark}</span>
+          <Rule />
         </span>
-        <span className={cn("mt-1 text-[0.6rem] font-semibold tracking-[0.32em] uppercase", tone === "light" ? "text-ink-200" : "text-ink-500")}>
-          &amp; Travels
+        <span className="mt-2 flex items-center gap-2.5">
+          <span className="h-0.5 w-6 rounded-full bg-brand-red" aria-hidden="true" />
+          <span className={cn("font-script text-lg leading-none font-semibold", light ? "text-ink-100" : "text-ink-700")}>Safe Journey, Happy Memories</span>
+          <span className="h-0.5 w-6 rounded-full bg-brand-red" aria-hidden="true" />
+        </span>
+      </span>
+    );
+  }
+
+  return (
+    <span className={cn("inline-flex items-center gap-2.5 sm:gap-3", className)}>
+      <LogoMark tone={tone} className="h-10 sm:h-11" />
+      <span className={cn("flex flex-col border-l pl-2.5 leading-none sm:pl-3", light ? "border-white/25" : "border-ink-200")}>
+        <span className={cn("text-[0.8rem] font-extrabold tracking-[0.04em] whitespace-nowrap uppercase sm:text-[0.95rem]", light ? "text-white" : "text-ink-900")}>
+          {wordmark}
+        </span>
+        <span className={cn("mt-1 font-script text-[0.8rem] font-semibold whitespace-nowrap sm:text-[0.95rem]", light ? "text-ink-100" : "text-ink-600")}>
+          Safe Journey, Happy Memories
         </span>
       </span>
     </span>

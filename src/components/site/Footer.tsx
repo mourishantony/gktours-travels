@@ -20,7 +20,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
 
       <div className="container-x relative grid grid-cols-2 gap-x-6 gap-y-10 py-14 sm:gap-12 sm:py-16 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr] lg:py-20">
         <div className="col-span-2 max-w-sm lg:col-span-1">
-          <Logo tone="light" />
+          <Logo tone="light" layout="stacked" />
           <p className="mt-5 text-sm leading-relaxed text-ink-300">
             Cab and travel services from Coimbatore — local hourly cabs, outstation trips, airport transfers, corporate travel and private-cab tour packages across South India.
           </p>
