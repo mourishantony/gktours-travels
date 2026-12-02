@@ -194,12 +194,29 @@ const settingsSchema = z.object({
       .nullable(),
   ),
   googleReviewCount: optionalInt("Number of reviews", 1_000_000),
+  // Hidden JSON field written by <BranchEditor>.
+  branches: z.preprocess(
+    (v) => {
+      try {
+        return JSON.parse(String(v ?? "[]"));
+      } catch {
+        return null;
+      }
+    },
+    z.array(z.object({ name: required("Branch town", 60), address: text(300), phone })).max(10, "Up to 10 branches."),
+  ),
 });
 
 export async function saveSettings(_prev: ActionState, form: FormData): Promise<ActionState> {
   await requireAdmin();
   const r = settingsSchema.safeParse(formObject(form));
-  if (!r.success) return zodFail(r.error);
+  if (!r.success) {
+    const failed = zodFail(r.error);
+    // Row-level errors ("branches.0.name") are shown under the branch editor as a whole.
+    const branchError = Object.entries(failed?.fieldErrors ?? {}).find(([k]) => k.startsWith("branches"));
+    if (branchError && failed?.fieldErrors) failed.fieldErrors.branches = `Branches: ${branchError[1]}`;
+    return failed;
+  }
   const data = { ...(await getSettings()), ...r.data };
   await db
     .insert(settings)

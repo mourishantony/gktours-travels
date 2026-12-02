@@ -85,6 +85,7 @@ export const BOOKING_STEPS = [
 
 export const AREAS_SERVED = [
   "Coimbatore",
+  "Mettupalayam",
   "Pollachi",
   "Tirupur",
   "Valparai",

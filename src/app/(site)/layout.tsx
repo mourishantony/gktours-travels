@@ -2,13 +2,28 @@ import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { FloatingContactButtons } from "@/components/site/FloatingContactButtons";
 import { getSettings } from "@/lib/data";
-import { contactLinks } from "@/lib/contact";
+import { contactLinks, officeLocations } from "@/lib/contact";
 import { AREAS_SERVED } from "@/lib/content";
 import { SITE_URL } from "@/lib/site-url";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const settings = await getSettings();
   const links = contactLinks(settings);
+
+  // "386, Poonga Nagar, …, Peelamedu, Coimbatore – 641014" → street part + PIN code (town/state are separate fields).
+  const postalAddress = (address: string, town: string) => {
+    const street = address.replace(new RegExp(`,?\\s*${town.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b.*$`, "i"), "").trim();
+    const pin = address.match(/\b\d{6}\b/)?.[0];
+    return {
+      "@type": "PostalAddress",
+      ...(street && { streetAddress: street }),
+      ...(pin && { postalCode: pin }),
+      addressLocality: town,
+      addressRegion: "Tamil Nadu",
+      addressCountry: "IN",
+    };
+  };
+  const [head, ...branches] = officeLocations(settings);
 
   // Local-business structured data — only fields that are actually configured.
   const jsonLd = {
@@ -20,19 +35,19 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     logo: `${SITE_URL}/icon.svg`,
     image: `${SITE_URL}/opengraph-image`,
     description:
-      "Cab and travel services from Coimbatore: local hourly cabs, outstation trips, airport transfers, corporate travel and South India tour packages.",
+      "Cab and travel services from Coimbatore and Mettupalayam: local hourly cabs, outstation trips, airport transfers, corporate travel and South India tour packages.",
     areaServed: AREAS_SERVED,
     ...(settings.phone && { telephone: settings.phone }),
     ...(settings.email && { email: settings.email }),
-    address: {
-      "@type": "PostalAddress",
-      // "386, Poonga Nagar, …, Peelamedu, Coimbatore – 641014" → street part + PIN code.
-      ...(settings.address && { streetAddress: settings.address.replace(/,?\s*Coimbatore\b.*$/i, "").trim() || settings.address }),
-      ...(settings.address.match(/\b\d{6}\b/) && { postalCode: settings.address.match(/\b\d{6}\b/)![0] }),
-      addressLocality: "Coimbatore",
-      addressRegion: "Tamil Nadu",
-      addressCountry: "IN",
-    },
+    address: postalAddress(head.address, head.name),
+    ...(branches.length > 0 && {
+      department: branches.map((b) => ({
+        "@type": "TravelAgency",
+        name: `${settings.businessName} – ${b.name}`,
+        ...(b.phone && { telephone: b.phone }),
+        address: postalAddress(b.address, b.name),
+      })),
+    }),
     ...(/24/.test(settings.hours) && {
       openingHoursSpecification: {
         "@type": "OpeningHoursSpecification",

@@ -3,7 +3,7 @@ import { LOGO_RATIO, logoSvg } from "@/components/ui/logo-paths";
 
 const LOGO_SRC = `data:image/svg+xml;base64,${Buffer.from(logoSvg({ navy: "#ffffff" })).toString("base64")}`;
 
-export const alt = "GK Tours & Travels — Cab & Travel Services in Coimbatore";
+export const alt = "GK Tours & Travels — Cab & Travel Services in Coimbatore & Mettupalayam";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -28,7 +28,7 @@ export default function OpengraphImage() {
           <img src={LOGO_SRC} width={Math.round(84 * LOGO_RATIO)} height={84} alt="" />
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span style={{ fontSize: 40, fontWeight: 700 }}>GK Tours &amp; Travels</span>
-            <span style={{ fontSize: 22, color: "#c3cee8", letterSpacing: 6 }}>COIMBATORE · TAMIL NADU</span>
+            <span style={{ fontSize: 22, color: "#c3cee8", letterSpacing: 6 }}>COIMBATORE · METTUPALAYAM</span>
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>

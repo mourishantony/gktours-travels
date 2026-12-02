@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "GK Tours & Travels",
     short_name: "GK Travels",
-    description: "Cab & travel services in Coimbatore — local, outstation, airport and South India tours.",
+    description: "Cab & travel services in Coimbatore & Mettupalayam — local, outstation, airport and South India tours.",
     start_url: "/",
     display: "standalone",
     background_color: "#fcfaf6",

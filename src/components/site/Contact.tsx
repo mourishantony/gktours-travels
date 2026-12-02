@@ -3,17 +3,22 @@ import type { SiteSettings } from "@/db/schema";
 import { ContactForm } from "./ContactForm";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { WhatsAppIcon } from "@/components/ui/BrandIcons";
-import { contactLinks } from "@/lib/contact";
-import { mapsEmbedSrc, mapsLink } from "@/lib/format";
+import { contactLinks, officeLocations } from "@/lib/contact";
+import { mapsEmbedSrc, mapsLink, telHref } from "@/lib/format";
 
 export function Contact({ settings }: { settings: SiteSettings }) {
   const { callHref, whatsappUrl, hasPhone } = contactLinks(settings);
-  const location = settings.address || settings.mapQuery || settings.city;
+  const offices = officeLocations(settings);
+  const location = offices[0].mapQuery;
   const items = [
     hasPhone && { icon: Phone, label: "Phone", value: settings.phone, href: callHref },
     whatsappUrl && { icon: WhatsAppIcon, label: "WhatsApp", value: settings.whatsapp, href: whatsappUrl, external: true },
     settings.email && { icon: Mail, label: "Email", value: settings.email, href: `mailto:${settings.email}` },
-    { icon: MapPin, label: "Address", value: settings.address || settings.city, href: mapsLink(location), external: true },
+    ...offices.flatMap((o) => [
+      { icon: MapPin, label: `${o.kind} · ${o.name}`, value: o.address, href: mapsLink(o.mapQuery), external: true },
+      // A branch with its own number gets a separate call line.
+      o.kind === "Branch" && o.phone !== settings.phone && telHref(o.phone) && { icon: Phone, label: `${o.name} phone`, value: o.phone, href: telHref(o.phone)! },
+    ]),
     settings.hours && { icon: Clock, label: "Operating hours", value: settings.hours },
   ].filter(Boolean) as Array<{ icon: React.ComponentType<{ className?: string }>; label: string; value: string; href?: string; external?: boolean }>;
 

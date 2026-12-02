@@ -20,4 +20,5 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   googleProfileUrl: "",
   googleRating: null,
   googleReviewCount: null,
+  branches: [{ name: "Mettupalayam", address: "Mettupalayam, Tamil Nadu", phone: "" }],
 };

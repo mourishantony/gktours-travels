@@ -1,6 +1,7 @@
 import { AdminForm } from "@/components/admin/AdminForm";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { FormSection, NumberField, TextField } from "@/components/admin/fields";
+import { BranchEditor } from "@/components/admin/BranchEditor";
 import { saveSettings } from "@/actions/admin/content";
 import { changePassword } from "@/actions/admin/auth";
 import { getSettings } from "@/lib/data";
@@ -27,10 +28,17 @@ export default async function SettingsPage() {
             <TextField name="whatsapp" label="WhatsApp number" type="tel" defaultValue={s.whatsapp} placeholder="+91 98765 43210" hint="Include the country code." />
             <TextField name="email" label="Email" type="email" defaultValue={s.email} />
             <TextField name="hours" label="Operating hours" defaultValue={s.hours} maxLength={80} />
-            <TextField name="address" label="Street address" defaultValue={s.address} maxLength={300} className="sm:col-span-2" />
-            <TextField name="city" label="City / region" defaultValue={s.city} maxLength={80} />
+            <TextField name="address" label="Head office address" defaultValue={s.address} maxLength={300} className="sm:col-span-2" />
+            <TextField name="city" label="Head office city / region" defaultValue={s.city} maxLength={80} hint="The first part (e.g. “Coimbatore”) names the head office." />
             <TextField name="mapQuery" label="Google Maps search text" defaultValue={s.mapQuery} maxLength={300} hint="Business name + address works best." />
           </div>
+        </FormSection>
+
+        <FormSection
+          title="Branches"
+          description="Other offices besides the head office. Each one is shown in the contact section, the footer, the homepage location tag and Google's business data. Leave the phone empty to use the main number."
+        >
+          <BranchEditor defaultValue={s.branches} />
         </FormSection>
 
         <FormSection

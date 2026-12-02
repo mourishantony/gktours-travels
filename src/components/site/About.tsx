@@ -39,7 +39,7 @@ export function About({ vehicleCount, routeCount }: { vehicleCount: number; rout
           </h2>
           <div className="mt-6 space-y-4 text-base leading-relaxed text-ink-600 sm:text-lg">
             <p>
-              GK Tours &amp; Travels plans and runs road travel from Coimbatore — a quick airport drop, a day of local errands, an outstation
+              GK Tours &amp; Travels plans and runs road travel from Coimbatore and our Mettupalayam branch — a quick airport drop, a day of local errands, an outstation
               hire, or a multi-day tour across Tamil Nadu, Kerala and Karnataka.
             </p>
             <p>

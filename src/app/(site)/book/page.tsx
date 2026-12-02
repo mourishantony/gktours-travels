@@ -11,7 +11,7 @@ import { BOOKING_STEPS } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Book a Cab or Tour",
-  description: "Request a cab or tour booking with GK Tours & Travels in Coimbatore — local, outstation, airport and tour packages. We call you back to confirm.",
+  description: "Request a cab or tour booking with GK Tours & Travels in Coimbatore and Mettupalayam — local, outstation, airport and tour packages. We call you back to confirm.",
   alternates: { canonical: "/book" },
 };
 

@@ -9,12 +9,12 @@ const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", dis
 const dancing = Dancing_Script({ subsets: ["latin"], weight: "600", variable: "--font-dancing", display: "swap" });
 
 const description =
-  "GK Tours & Travels — cab and travel services from Coimbatore: local hourly cabs, outstation trips by day or km, airport transfers, corporate travel and 1 to 9-day South India tour packages.";
+  "GK Tours & Travels — cab and travel services from Coimbatore and Mettupalayam: local hourly cabs, outstation trips by day or km, airport transfers, corporate travel and 1 to 9-day South India tour packages.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "GK Tours & Travels | Cab & Travel Services in Coimbatore",
+    default: "GK Tours & Travels | Cab & Travel Services in Coimbatore & Mettupalayam",
     template: "%s | GK Tours & Travels",
   },
   description,
@@ -30,13 +30,16 @@ export const metadata: Metadata = {
     "Coimbatore to Munnar tour",
     "Navagraha temple tour",
     "tempo traveller Coimbatore",
+    "Mettupalayam cab service",
+    "Mettupalayam taxi",
+    "Mettupalayam to Ooty cab",
   ],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en_IN",
     siteName: "GK Tours & Travels",
-    title: "GK Tours & Travels | Cab & Travel Services in Coimbatore",
+    title: "GK Tours & Travels | Cab & Travel Services in Coimbatore & Mettupalayam",
     description,
     url: "/",
   },

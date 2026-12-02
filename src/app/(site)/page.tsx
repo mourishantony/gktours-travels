@@ -25,7 +25,7 @@ import {
   getVehicles,
   tourStartingPrice,
 } from "@/lib/data";
-import { contactLinks } from "@/lib/contact";
+import { contactLinks, officeLocations } from "@/lib/contact";
 import { cheapestTariff, minPrice } from "@/lib/tariff";
 
 export default async function HomePage() {
@@ -60,6 +60,7 @@ export default async function HomePage() {
         hours={settings.hours}
         fares={fares}
         googleRating={settings.googleRating != null ? { rating: settings.googleRating, count: settings.googleReviewCount } : null}
+        locations={officeLocations(settings).map((o) => o.name)}
       />
       <Services callHref={links.callHref} />
       <Offers items={offers} />

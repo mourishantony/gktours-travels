@@ -14,12 +14,15 @@ export function Hero({
   hours,
   fares,
   googleRating,
+  locations,
 }: {
   callHref: string;
   whatsappUrl: string | null;
   hours: string;
   fares: FareTeaser[];
   googleRating?: { rating: number; count: number | null } | null;
+  /** Office towns, e.g. ["Coimbatore", "Mettupalayam"]. */
+  locations: string[];
 }) {
   return (
     <section className="relative isolate flex min-h-[min(100svh,56rem)] items-end overflow-hidden bg-ink-950 text-white">
@@ -39,7 +42,7 @@ export function Hero({
         <div>
           <p className="inline-flex animate-fade-up items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold tracking-wide backdrop-blur">
             <MapPin className="size-3.5 text-saffron-300" aria-hidden="true" />
-            Coimbatore · Tamil Nadu
+            {locations.length > 1 ? locations.join(" · ") : `${locations[0] ?? "Coimbatore"} · Tamil Nadu`}
           </p>
           <p className="mt-6 animate-fade-up font-display text-2xl font-semibold text-saffron-300 [animation-delay:80ms] sm:text-3xl">GK Tours &amp; Travels</p>
           <h1 className="mt-2 animate-fade-up text-[2.3rem] leading-[1.04] font-semibold min-[400px]:text-[2.6rem] [animation-delay:140ms] sm:text-6xl lg:text-7xl">

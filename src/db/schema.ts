@@ -3,6 +3,9 @@ import { integer, sqliteTable, text, uniqueIndex, index } from "drizzle-orm/sqli
 
 /* ----------------------------- JSON column shapes ----------------------------- */
 
+/** A branch office. Empty `phone` means it uses the main booking number. */
+export type Branch = { name: string; address: string; phone: string };
+
 export type SiteSettings = {
   businessName: string;
   tagline: string;
@@ -21,6 +24,8 @@ export type SiteSettings = {
   /** Overall Google rating and review count, copied from the Business Profile by the admin. */
   googleRating: number | null;
   googleReviewCount: number | null;
+  /** Branch offices besides the head office (`address` / `city`). */
+  branches: Branch[];
 };
 
 /** Local hourly duty (city use). Only the 10-hour fare is published. */

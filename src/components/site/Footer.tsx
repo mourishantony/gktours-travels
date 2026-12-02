@@ -4,7 +4,8 @@ import type { SiteSettings } from "@/db/schema";
 import { Logo } from "@/components/ui/Logo";
 import { FacebookIcon, GoogleIcon, InstagramIcon, WhatsAppIcon } from "@/components/ui/BrandIcons";
 import { NAV_LINKS, SERVICES } from "@/lib/content";
-import { contactLinks } from "@/lib/contact";
+import { contactLinks, officeLocations } from "@/lib/contact";
+import { mapsLink } from "@/lib/format";
 
 export function Footer({ settings }: { settings: SiteSettings }) {
   const { callHref, whatsappUrl, hasPhone } = contactLinks(settings);
@@ -23,7 +24,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
         <div className="col-span-2 max-w-sm lg:col-span-1">
           <Logo tone="light" layout="stacked" />
           <p className="mt-5 text-sm leading-relaxed text-ink-300">
-            Cab and travel services from Coimbatore — local hourly cabs, outstation trips, airport transfers, corporate travel and private-cab tour packages across South India.
+            Cab and travel services from Coimbatore and Mettupalayam — local hourly cabs, outstation trips, airport transfers, corporate travel and private-cab tour packages across South India.
           </p>
           {socials.length > 0 && (
             <ul className="mt-6 flex gap-2">
@@ -94,10 +95,17 @@ export function Footer({ settings }: { settings: SiteSettings }) {
                 </a>
               </li>
             )}
-            <li className="flex gap-3">
-              <MapPin className="mt-0.5 size-4 shrink-0 text-saffron-400" aria-hidden="true" />
-              <span>{settings.address || settings.city}</span>
-            </li>
+            {officeLocations(settings).map((o) => (
+              <li key={o.name} className="flex gap-3">
+                <MapPin className="mt-0.5 size-4 shrink-0 text-saffron-400" aria-hidden="true" />
+                <a href={mapsLink(o.mapQuery)} target="_blank" rel="noopener noreferrer" className="hover:text-saffron-300">
+                  <span className="block text-xs font-semibold tracking-wide text-ink-300 uppercase">
+                    {o.name} {o.kind === "Head office" ? "· Head office" : "branch"}
+                  </span>
+                  {o.address}
+                </a>
+              </li>
+            ))}
             {settings.hours && (
               <li className="flex gap-3">
                 <Clock className="mt-0.5 size-4 shrink-0 text-saffron-400" aria-hidden="true" />
