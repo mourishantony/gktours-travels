@@ -1,0 +1,29 @@
+# systemd unit for the GK Tours & Travels website.
+# Install:  sudo cp /srv/gk/app/scripts/server/gk-tours.service /etc/systemd/system/
+#           sudo systemctl daemon-reload && sudo systemctl enable --now gk-tours
+# Logs:     journalctl -u gk-tours -f
+
+[Unit]
+Description=GK Tours & Travels website (Next.js)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=gk
+Group=gk
+WorkingDirectory=/srv/gk/app
+Environment=NODE_ENV=production
+# Listens on localhost only; the public reaches it through the Cloudflare Tunnel.
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000
+Restart=always
+RestartSec=5
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

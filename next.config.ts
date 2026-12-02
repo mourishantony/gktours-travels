@@ -9,6 +9,33 @@ const securityHeaders = [
   ...(isProd ? [{ key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" }] : []),
 ];
 
+// Production: server actions accept only the site's own domain (plus its www variant).
+const siteHost = (() => {
+  try {
+    return new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "").host.replace(/^www\./, "");
+  } catch {
+    return "";
+  }
+})();
+const prodActionOrigins = siteHost ? [siteHost, `www.${siteHost}`] : [];
+
+// Development only: phones on the LAN and dev tunnels.
+const devActionOrigins = [
+  "localhost:3000",
+  "localhost:3001",
+  "localhost:3002",
+  "localhost",
+  "127.0.0.1:3000",
+  "127.0.0.1:3001",
+  "127.0.0.1",
+  "*.devtunnels.ms",
+  "**.devtunnels.ms",
+  "*.inc1.devtunnels.ms",
+  "*.*.*.*",
+  "*.local",
+  "*.lan",
+];
+
 const nextConfig: NextConfig = {
   // Allow accessing the Next.js dev server and its assets from mobile devices and tunnels
   allowedDevOrigins: [
@@ -32,21 +59,7 @@ const nextConfig: NextConfig = {
     // Admin image uploads (up to 8 MB each) are sent through server actions.
     serverActions: {
       bodySizeLimit: "10mb",
-      allowedOrigins: [
-        "localhost:3000",
-        "localhost:3001",
-        "localhost:3002",
-        "localhost",
-        "127.0.0.1:3000",
-        "127.0.0.1:3001",
-        "127.0.0.1",
-        "*.devtunnels.ms",
-        "**.devtunnels.ms",
-        "*.inc1.devtunnels.ms",
-        "*.*.*.*",
-        "*.local",
-        "*.lan",
-      ],
+      allowedOrigins: isProd ? prodActionOrigins : devActionOrigins,
     },
   },
   async headers() {
