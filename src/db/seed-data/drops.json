@@ -1,0 +1,37 @@
+[
+ {
+  "title": "Tiruppur Drop",
+  "vehicle": "Sedan",
+  "price": 1600,
+  "note": "Toll extra",
+  "sortOrder": 0
+ },
+ {
+  "title": "Isha Yoga Center Drop",
+  "vehicle": "Sedan",
+  "price": 1500,
+  "note": "Toll & permit extra",
+  "sortOrder": 1
+ },
+ {
+  "title": "Pollachi Drop",
+  "vehicle": "Sedan",
+  "price": 1500,
+  "note": "Toll extra",
+  "sortOrder": 2
+ },
+ {
+  "title": "Ooty Drop",
+  "vehicle": "Sedan",
+  "price": 3500,
+  "note": "Toll extra",
+  "sortOrder": 3
+ },
+ {
+  "title": "Coimbatore Local · 12 hrs / 100 km",
+  "vehicle": "Sedan",
+  "price": 3000,
+  "note": "Toll & permit extra",
+  "sortOrder": 4
+ }
+]

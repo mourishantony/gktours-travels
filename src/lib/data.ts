@@ -2,7 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { and, asc, eq } from "drizzle-orm";
 import { db } from "@/db";
-import { faqs, gallery, offers, settings, testimonials, tourCategories, tours, vehicles } from "@/db/schema";
+import { dropFares, faqs, gallery, offers, settings, testimonials, tourCategories, tours, vehicles } from "@/db/schema";
 import type { SiteSettings, TourCategory } from "@/db/schema";
 import { tourStartingPrice } from "./data-utils";
 import { DEFAULT_SETTINGS } from "./settings-defaults";
@@ -88,6 +88,10 @@ export const getActiveOffers = cache(async () => {
   const today = new Date().toISOString().slice(0, 10);
   return rows.filter((o) => !o.validUntil || o.validUntil >= today);
 });
+
+export const getDropFares = cache(() =>
+  db.select().from(dropFares).where(eq(dropFares.active, true)).orderBy(asc(dropFares.sortOrder), asc(dropFares.id)),
+);
 
 export const getFaqs = cache(() =>
   db.select().from(faqs).where(eq(faqs.active, true)).orderBy(asc(faqs.sortOrder), asc(faqs.id)),

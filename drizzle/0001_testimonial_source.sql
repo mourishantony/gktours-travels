@@ -1,0 +1,1 @@
+ALTER TABLE `testimonials` ADD `source` text DEFAULT 'google' NOT NULL;

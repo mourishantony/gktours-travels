@@ -26,7 +26,9 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     ...(settings.email && { email: settings.email }),
     address: {
       "@type": "PostalAddress",
-      ...(settings.address && { streetAddress: settings.address }),
+      // "386, Poonga Nagar, …, Peelamedu, Coimbatore – 641014" → street part + PIN code.
+      ...(settings.address && { streetAddress: settings.address.replace(/,?\s*Coimbatore\b.*$/i, "").trim() || settings.address }),
+      ...(settings.address.match(/\b\d{6}\b/) && { postalCode: settings.address.match(/\b\d{6}\b/)![0] }),
       addressLocality: "Coimbatore",
       addressRegion: "Tamil Nadu",
       addressCountry: "IN",
@@ -39,7 +41,9 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         closes: "23:59",
       },
     }),
-    ...((settings.facebook || settings.instagram) && { sameAs: [settings.facebook, settings.instagram].filter(Boolean) }),
+    ...((settings.facebook || settings.instagram || settings.googleProfileUrl) && {
+      sameAs: [settings.facebook, settings.instagram, settings.googleProfileUrl].filter(Boolean),
+    }),
   };
 
   return (

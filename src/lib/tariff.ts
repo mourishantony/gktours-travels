@@ -49,22 +49,52 @@ export function tariffView(v: PublicVehicle, tab: TariffTab): TariffView | null 
             ],
           }
         : null;
-    case "airport":
-      return v.airport
-        ? {
-            price: v.airport.fare,
-            unit: "one-way fixed fare",
-            rows: v.airport.routes.map((r) => ["Route", r.replace(/^Coimbatore Airport To /i, "Airport → ")] as [string, string]),
-          }
-        : null;
+    case "airport": {
+      const a = airportView(v);
+      if (!a) return null;
+      const rows: Array<[string, string]> = [];
+      if (a.hotel) {
+        rows.push([`Airport → hotel · first ${a.hotel.km} km`, formatINR(a.hotel.fare)]);
+        rows.push([`Beyond ${a.hotel.km} km`, a.hotel.extraKm ? `${formatINR(a.hotel.extraKm)}/km` : "Extra"]);
+      }
+      for (const r of a.routes) rows.push([`Airport → ${r.place}`, formatINR(r.fare)]);
+      const hotelFirst = a.hotel && (!a.routes.length || a.hotel.fare <= a.routes[0].fare);
+      return {
+        price: hotelFirst ? a.hotel!.fare : a.routes[0].fare,
+        unit: hotelFirst ? `first ${a.hotel!.km} km to hotel` : "one-way fixed fare",
+        rows,
+      };
+    }
   }
+}
+
+/**
+ * Airport transfer details: the airport → hotel flat fare (beyond its distance, extra km are
+ * billed at the vehicle's local extra-km rate) and any fixed-fare routes such as Isha Yoga Center.
+ */
+export function airportView(v: PublicVehicle) {
+  const a = v.airport;
+  if (!a || (!a.hotel && !a.routes.length)) return null;
+  return {
+    hotel: a.hotel ? { ...a.hotel, extraKm: v.local?.extraKm ?? v.outstationKm?.perKm ?? null } : null,
+    routes: a.routes.map((r) => ({ place: r.replace(/^Coimbatore Airport To /i, ""), fare: a.fare })),
+  };
 }
 
 export function acLabel(ac: Vehicle["ac"]) {
   return ac === "ac" ? "A/C" : ac === "non-ac" ? "Non A/C" : null;
 }
 
+/** Lowest-priced tariff of one type across the fleet (for "from ₹…" teasers). */
+export function cheapestTariff(vehicles: PublicVehicle[], tab: TariffTab) {
+  let best: TariffView | null = null;
+  for (const v of vehicles) {
+    const t = tariffView(v, tab);
+    if (t && t.price > 0 && (!best || t.price < best.price)) best = t;
+  }
+  return best;
+}
+
 export function minPrice(vehicles: PublicVehicle[], tab: TariffTab) {
-  const prices = vehicles.map((v) => tariffView(v, tab)?.price).filter((p): p is number => typeof p === "number" && p > 0);
-  return prices.length ? Math.min(...prices) : null;
+  return cheapestTariff(vehicles, tab)?.price ?? null;
 }

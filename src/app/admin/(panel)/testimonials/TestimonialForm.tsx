@@ -6,9 +6,21 @@ import { saveTestimonial } from "@/actions/admin/content";
 export function TestimonialForm({ item: t }: { item?: Testimonial }) {
   return (
     <AdminForm action={saveTestimonial.bind(null, t?.id ?? null)} submitLabel={t ? "Save testimonial" : "Add testimonial"}>
-      <FormSection title="Customer review" description="Only publish genuine reviews from your own customers, with their permission.">
+      <FormSection
+        title="Customer review"
+        description="Only publish genuine reviews. For Google reviews, copy the reviewer's name, star rating and text exactly as they appear on GK's Google profile."
+      >
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <TextField name="name" label="Customer name" required defaultValue={t?.name} maxLength={80} className="sm:col-span-2" />
+          <SelectField
+            name="source"
+            label="Source"
+            defaultValue={t?.source ?? "google"}
+            options={[
+              { value: "google", label: "Google review" },
+              { value: "direct", label: "Direct feedback" },
+            ]}
+          />
+          <TextField name="name" label="Customer name" required defaultValue={t?.name} maxLength={80} />
           <TextField name="location" label="Location" defaultValue={t?.location} maxLength={80} placeholder="Coimbatore" />
           <SelectField
             name="rating"

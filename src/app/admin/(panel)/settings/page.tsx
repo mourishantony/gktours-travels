@@ -1,6 +1,6 @@
 import { AdminForm } from "@/components/admin/AdminForm";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
-import { FormSection, TextField } from "@/components/admin/fields";
+import { FormSection, NumberField, TextField } from "@/components/admin/fields";
 import { saveSettings } from "@/actions/admin/content";
 import { changePassword } from "@/actions/admin/auth";
 import { getSettings } from "@/lib/data";
@@ -33,11 +33,34 @@ export default async function SettingsPage() {
           </div>
         </FormSection>
 
-        <FormSection title="Social & reviews">
-          <div className="grid gap-4 sm:grid-cols-3">
+        <FormSection
+          title="Google reviews"
+          description="Shown in the reviews section, the homepage hero and the footer. Copy the rating and count from GK's Google Business Profile and keep them up to date; leave blank to hide."
+        >
+          <div className="grid gap-4 sm:grid-cols-2">
+            <TextField
+              name="googleProfileUrl"
+              label="Google Maps / reviews page link"
+              defaultValue={s.googleProfileUrl}
+              placeholder="https://maps.app.goo.gl/…"
+              hint="Open GK on Google Maps → Share → Copy link."
+            />
+            <TextField
+              name="googleReviewUrl"
+              label="“Write a review” link"
+              defaultValue={s.googleReviewUrl}
+              placeholder="https://g.page/r/…/review"
+              hint="Google Business Profile → Ask for reviews → copy the link."
+            />
+            <TextField name="googleRating" label="Google rating" inputMode="decimal" defaultValue={s.googleRating ?? ""} placeholder="4.8" hint="Between 1.0 and 5.0." />
+            <NumberField name="googleReviewCount" label="Number of Google reviews" defaultValue={s.googleReviewCount ?? ""} min={0} />
+          </div>
+        </FormSection>
+
+        <FormSection title="Social">
+          <div className="grid gap-4 sm:grid-cols-2">
             <TextField name="facebook" label="Facebook page URL" defaultValue={s.facebook} placeholder="https://facebook.com/…" />
             <TextField name="instagram" label="Instagram URL" defaultValue={s.instagram} placeholder="https://instagram.com/…" />
-            <TextField name="googleReviewUrl" label="Google review link" defaultValue={s.googleReviewUrl} placeholder="https://g.page/r/…" />
           </div>
         </FormSection>
       </AdminForm>

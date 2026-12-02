@@ -7,8 +7,8 @@
   "ac": "ac",
   "seats": 4,
   "local": {
-   "price10h": 2650,
-   "freeKm": 80,
+   "price10h": 2800,
+   "freeKm": 100,
    "extraHour": 300,
    "extraKm": 13,
    "has8h": true
@@ -26,16 +26,16 @@
    "extraKm": 10
   },
   "airport": {
-   "fare": 900,
-   "routes": [
-    "Coimbatore Airport To Hotel",
-    "Coimbatore Airport To Anaikatty",
-    "Coimbatore Airport To Isha Yoga Center"
-   ]
+   "fare": 0,
+   "routes": [],
+   "hotel": {
+    "fare": 600,
+    "km": 10
+   }
   },
   "featured": true,
   "sortOrder": 0,
-  "image": "/images/vehicles/swift-dzire-full.webp"
+  "image": "/images/vehicles/swift-dzire-tour-s.webp"
  },
  {
   "slug": "toyota-etios",
@@ -45,8 +45,8 @@
   "ac": "ac",
   "seats": 4,
   "local": {
-   "price10h": 2650,
-   "freeKm": 80,
+   "price10h": 2800,
+   "freeKm": 100,
    "extraHour": 300,
    "extraKm": 13,
    "has8h": true
@@ -64,16 +64,16 @@
    "extraKm": 10
   },
   "airport": {
-   "fare": 900,
-   "routes": [
-    "Coimbatore Airport To Hotel",
-    "Coimbatore Airport To Anaikatty",
-    "Coimbatore Airport To Isha Yoga Center"
-   ]
+   "fare": 0,
+   "routes": [],
+   "hotel": {
+    "fare": 600,
+    "km": 10
+   }
   },
   "featured": false,
   "sortOrder": 1,
-  "image": "/images/vehicles/toyota-etios.webp"
+  "image": "/images/vehicles/toyota-etios-studio.webp"
  },
  {
   "slug": "suzuki-ciaz",
@@ -84,7 +84,7 @@
   "seats": 4,
   "local": {
    "price10h": 3400,
-   "freeKm": 80,
+   "freeKm": 100,
    "extraHour": 400,
    "extraKm": 13,
    "has8h": true
@@ -99,7 +99,7 @@
   "airport": null,
   "featured": false,
   "sortOrder": 2,
-  "image": "/images/vehicles/suzuki-ciaz.webp"
+  "image": "/images/vehicles/suzuki-ciaz-studio.webp"
  },
  {
   "slug": "maruti-ertiga",
@@ -110,7 +110,7 @@
   "seats": 6,
   "local": {
    "price10h": 3600,
-   "freeKm": 80,
+   "freeKm": 100,
    "extraHour": 400,
    "extraKm": 13,
    "has8h": true
@@ -122,10 +122,17 @@
    "driverBata": 400
   },
   "outstationDay": null,
-  "airport": null,
+  "airport": {
+   "fare": 0,
+   "routes": [],
+   "hotel": {
+    "fare": 1300,
+    "km": 10
+   }
+  },
   "featured": true,
   "sortOrder": 3,
-  "image": "/images/vehicles/maruti-ertiga.webp"
+  "image": "/images/vehicles/maruti-ertiga-studio.webp"
  },
  {
   "slug": "toyota-innova",
@@ -136,7 +143,7 @@
   "seats": 7,
   "local": {
    "price10h": 3600,
-   "freeKm": 80,
+   "freeKm": 100,
    "extraHour": 300,
    "extraKm": 14,
    "has8h": true
@@ -180,12 +187,12 @@
    "extraKm": 15
   },
   "airport": {
-   "fare": 1350,
-   "routes": [
-    "Coimbatore Airport To Hotel",
-    "Coimbatore Airport To Anaikatty",
-    "Coimbatore Airport To Isha Yoga Center"
-   ]
+   "fare": 0,
+   "routes": [],
+   "hotel": {
+    "fare": 1300,
+    "km": 10
+   }
   },
   "featured": false,
   "sortOrder": 5,
@@ -200,7 +207,7 @@
   "seats": 7,
   "local": {
    "price10h": 4500,
-   "freeKm": 80,
+   "freeKm": 100,
    "extraHour": 500,
    "extraKm": 15,
    "has8h": false
@@ -217,10 +224,17 @@
    "freeKmPerDay": 100,
    "extraKm": 16
   },
-  "airport": null,
+  "airport": {
+   "fare": 0,
+   "routes": [],
+   "hotel": {
+    "fare": 1500,
+    "km": 10
+   }
+  },
   "featured": false,
   "sortOrder": 6,
-  "image": "/images/vehicles/innova-crysta.webp"
+  "image": "/images/vehicles/innova-crysta-studio.webp"
  },
  {
   "slug": "innova-crysta-ac",
@@ -244,16 +258,16 @@
    "extraKm": 16
   },
   "airport": {
-   "fare": 1650,
-   "routes": [
-    "Coimbatore Airport To Hotel",
-    "Coimbatore Airport To Anaikatty",
-    "Coimbatore Airport To Isha Yoga Center"
-   ]
+   "fare": 0,
+   "routes": [],
+   "hotel": {
+    "fare": 1500,
+    "km": 10
+   }
   },
   "featured": true,
   "sortOrder": 7,
-  "image": "/images/vehicles/innova-crysta-ac.webp"
+  "image": "/images/vehicles/innova-crysta-studio.webp"
  },
  {
   "slug": "innova-hycross",
@@ -264,7 +278,7 @@
   "seats": 7,
   "local": {
    "price10h": 5300,
-   "freeKm": 80,
+   "freeKm": 100,
    "extraHour": 500,
    "extraKm": 25,
    "has8h": true
@@ -276,10 +290,17 @@
    "freeKmPerDay": 100,
    "extraKm": 17
   },
-  "airport": null,
+  "airport": {
+   "fare": 0,
+   "routes": [],
+   "hotel": {
+    "fare": 1800,
+    "km": 10
+   }
+  },
   "featured": false,
   "sortOrder": 8,
-  "image": "/images/vehicles/innova-hycross.webp"
+  "image": "/images/vehicles/innova-hycross-studio.webp"
  },
  {
   "slug": "force-urbania",
@@ -290,7 +311,7 @@
   "seats": 14,
   "local": {
    "price10h": 9000,
-   "freeKm": 80,
+   "freeKm": 100,
    "extraHour": 1000,
    "extraKm": 30,
    "has8h": true
@@ -305,7 +326,7 @@
   "airport": null,
   "featured": false,
   "sortOrder": 9,
-  "image": "/images/vehicles/force-urbania.webp"
+  "image": "/images/vehicles/force-urbania-studio.webp"
  },
  {
   "slug": "mahindra-xylo-ac",
@@ -334,16 +355,16 @@
    "extraKm": 15
   },
   "airport": {
-   "fare": 1350,
-   "routes": [
-    "Coimbatore Airport To Hotel",
-    "Coimbatore Airport To Anaikatty",
-    "Coimbatore Airport To Isha Yoga Center"
-   ]
+   "fare": 0,
+   "routes": [],
+   "hotel": {
+    "fare": 1500,
+    "km": 10
+   }
   },
   "featured": false,
   "sortOrder": 10,
-  "image": "/images/vehicles/mahindra-xylo-ac.webp"
+  "image": "/images/vehicles/mahindra-xylo-studio.webp"
  },
  {
   "slug": "tavera-ac",

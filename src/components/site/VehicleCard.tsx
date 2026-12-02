@@ -25,7 +25,7 @@ export function VehicleCard({ vehicle: v, tab, whatsapp }: { vehicle: PublicVehi
           </div>
         )}
         <div className="absolute top-4 left-4 flex gap-1.5">
-          <span className="rounded-full bg-white/90 px-2.5 py-1 text-[0.7rem] font-semibold text-ink-800 backdrop-blur">{v.category}</span>
+          <span className="rounded-full bg-white/90 px-2.5 py-1 text-[0.7rem] font-semibold text-ink-800 shadow-sm ring-1 ring-ink-900/10 backdrop-blur">{v.category}</span>
           {ac && (
             <span className="inline-flex items-center gap-1 rounded-full bg-ink-900/85 px-2.5 py-1 text-[0.7rem] font-semibold text-white backdrop-blur">
               {v.ac === "ac" && <Snowflake className="size-3" aria-hidden="true" />}

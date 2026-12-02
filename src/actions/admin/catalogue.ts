@@ -58,7 +58,11 @@ const kmSchema = z.object({
   km_perKm: requiredInt("Fare per km", 1),
   km_driverBata: requiredInt("Driver bata", 0),
 });
-const airportSchema = z.object({ airport_fare: requiredInt("Airport fare", 1) });
+const airportSchema = z.object({
+  airport_hotelFare: optionalInt("Hotel drop fare"),
+  airport_hotelKm: optionalInt("Hotel drop distance", 200),
+  airport_fare: optionalInt("Route fare"),
+});
 
 async function parseVehicle(form: FormData) {
   const raw = formObject(form);
@@ -90,7 +94,13 @@ async function parseVehicle(form: FormData) {
   if (checkbox(form, "airport_enabled")) {
     const r = airportSchema.safeParse(raw);
     if (!r.success) return { error: zodFail(r.error) };
-    tariffs.airport = { fare: r.data.airport_fare, routes: lines(form.get("airport_routes"), 10) };
+    const { airport_hotelFare: hotelFare, airport_hotelKm: hotelKm, airport_fare: fare } = r.data;
+    const routes = lines(form.get("airport_routes"), 10);
+    if (routes.length && !fare) return { error: fail("Enter the fare for the listed airport routes.", { airport_fare: "Enter the fare for these routes." }) };
+    if (!hotelFare && !routes.length) {
+      return { error: fail("Enter an airport → hotel fare or at least one route, or switch airport transfer off.", { airport_hotelFare: "Enter a fare or add routes." }) };
+    }
+    tariffs.airport = { fare: fare ?? 0, routes, hotel: hotelFare ? { fare: hotelFare, km: hotelKm || 10 } : null };
   }
 
   let image: string | null;

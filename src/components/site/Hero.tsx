@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, CalendarCheck, Clock3, MapPin, Phone, ShieldCheck, Users } from "lucide-react";
+import { ArrowUpRight, CalendarCheck, Clock3, MapPin, Phone, ShieldCheck, Star, Users } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/BrandIcons";
 import { formatINR } from "@/lib/format";
@@ -13,11 +13,13 @@ export function Hero({
   whatsappUrl,
   hours,
   fares,
+  googleRating,
 }: {
   callHref: string;
   whatsappUrl: string | null;
   hours: string;
   fares: FareTeaser[];
+  googleRating?: { rating: number; count: number | null } | null;
 }) {
   return (
     <section className="relative isolate flex min-h-[min(100svh,56rem)] items-end overflow-hidden bg-ink-950 text-white">
@@ -64,6 +66,17 @@ export function Hero({
           </div>
 
           <ul className="mt-8 flex animate-fade-up flex-col gap-2.5 text-sm sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-3 text-ink-100 [animation-delay:320ms]">
+            {googleRating && (
+              <li>
+                <a href="#reviews" className="flex items-center gap-2 underline-offset-4 hover:underline">
+                  <Star className="size-4 fill-saffron-300 text-saffron-300" aria-hidden="true" />
+                  <span>
+                    <span className="font-semibold text-white">{googleRating.rating.toFixed(1)}</span> on Google
+                    {googleRating.count ? ` · ${googleRating.count} reviews` : ""}
+                  </span>
+                </a>
+              </li>
+            )}
             {hours && (
               <li className="flex items-center gap-2">
                 <Clock3 className="size-4 text-saffron-300" aria-hidden="true" /> Open {hours}

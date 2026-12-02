@@ -16,6 +16,11 @@ export type SiteSettings = {
   facebook: string;
   instagram: string;
   googleReviewUrl: string;
+  /** Google Maps / Business Profile page where visitors can read all reviews. */
+  googleProfileUrl: string;
+  /** Overall Google rating and review count, copied from the Business Profile by the admin. */
+  googleRating: number | null;
+  googleReviewCount: number | null;
 };
 
 /** Local hourly duty (city use). Only the 10-hour fare is published. */
@@ -43,10 +48,14 @@ export type OutstationDayTariff = {
   extraKm: number;
 };
 
-/** One-way fixed airport drop fare. */
+/**
+ * One-way airport transfers: an optional airport → hotel drop (flat fare up to `hotel.km`;
+ * beyond that, the vehicle's per-km rate) plus one fixed fare for the listed routes.
+ */
 export type AirportTariff = {
   fare: number;
   routes: string[];
+  hotel?: { fare: number; km: number } | null;
 };
 
 export type Fare = {
@@ -146,6 +155,18 @@ export const offers = sqliteTable("offers", {
   ...timestamps,
 });
 
+/** Flat one-way drop fares from Coimbatore (e.g. "Tiruppur Drop") and other fixed-price packages. */
+export const dropFares = sqliteTable("drop_fares", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  title: text("title").notNull(),
+  vehicle: text("vehicle").notNull().default("Sedan"),
+  price: integer("price").notNull(),
+  note: text("note").notNull().default("Toll extra"),
+  active: integer("active", { mode: "boolean" }).notNull().default(true),
+  sortOrder: integer("sort_order").notNull().default(0),
+  ...timestamps,
+});
+
 export const faqs = sqliteTable("faqs", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   question: text("question").notNull(),
@@ -171,6 +192,7 @@ export const testimonials = sqliteTable("testimonials", {
   location: text("location").notNull().default(""),
   text: text("text").notNull(),
   rating: integer("rating"),
+  source: text("source", { enum: ["google", "direct"] }).notNull().default("google"),
   active: integer("active", { mode: "boolean" }).notNull().default(true),
   sortOrder: integer("sort_order").notNull().default(0),
   ...timestamps,
@@ -223,6 +245,7 @@ export type Vehicle = typeof vehicles.$inferSelect;
 export type TourCategory = typeof tourCategories.$inferSelect;
 export type Tour = typeof tours.$inferSelect;
 export type Offer = typeof offers.$inferSelect;
+export type DropFare = typeof dropFares.$inferSelect;
 export type Faq = typeof faqs.$inferSelect;
 export type GalleryItem = typeof gallery.$inferSelect;
 export type Testimonial = typeof testimonials.$inferSelect;

@@ -1,8 +1,8 @@
 import type { SiteSettings } from "@/db/schema";
 
 /**
- * Initial business settings. Phone/WhatsApp is GK Tours & Travels' booking number; email
- * and address are still to be entered by the admin (Admin → Settings). The UI hides/redirects contact CTAs while they are empty.
+ * Initial business settings: GK Tours & Travels' booking number and office address. Email
+ * is still to be entered by the admin (Admin → Settings). The UI hides/redirects contact CTAs while they are empty.
  */
 export const DEFAULT_SETTINGS: SiteSettings = {
   businessName: "GK Tours & Travels",
@@ -10,11 +10,14 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   phone: "+91 82204 97175",
   whatsapp: "+91 82204 97175",
   email: "",
-  address: "",
+  address: "386, Poonga Nagar, Civil Aerodrome Post, Peelamedu, Coimbatore – 641014",
   city: "Coimbatore, Tamil Nadu",
-  mapQuery: "Coimbatore, Tamil Nadu",
+  mapQuery: "386, Poonga Nagar, Peelamedu, Coimbatore 641014",
   hours: "24 hours, 7 days a week",
   facebook: "",
   instagram: "",
   googleReviewUrl: "",
+  googleProfileUrl: "",
+  googleRating: null,
+  googleReviewCount: null,
 };

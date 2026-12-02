@@ -20,6 +20,7 @@ import categoriesData from "../src/db/seed-data/categories.json";
 import toursData from "../src/db/seed-data/tours.json";
 import faqsData from "../src/db/seed-data/faqs.json";
 import galleryData from "../src/db/seed-data/gallery.json";
+import dropsData from "../src/db/seed-data/drops.json";
 
 const client = createClient({
   url: process.env.DATABASE_URL ?? "file:./data/gk.db",
@@ -85,6 +86,11 @@ async function main() {
   if (await isEmpty(schema.gallery)) {
     await db.insert(schema.gallery).values(galleryData);
     console.log(`✓ Gallery (${galleryData.length})`);
+  }
+
+  if (await isEmpty(schema.dropFares)) {
+    await db.insert(schema.dropFares).values(dropsData);
+    console.log(`✓ One-way drop fares (${dropsData.length})`);
   }
 
   if (await isEmpty(schema.admins)) {

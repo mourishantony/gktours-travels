@@ -4,10 +4,10 @@ import { redirect } from "next/navigation";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "@/db";
-import { faqs, gallery, offers, settings, testimonials } from "@/db/schema";
+import { dropFares, faqs, gallery, offers, settings, testimonials } from "@/db/schema";
 import { adminHref } from "@/lib/admin-path";
 import { requireAdmin } from "@/lib/auth";
-import { checkbox, fail, formObject, optionalInt, parseId, required, revalidateSite, text, zodFail, type ActionState } from "@/lib/admin-actions";
+import { checkbox, fail, formObject, optionalInt, parseId, required, requiredInt, revalidateSite, text, zodFail, type ActionState } from "@/lib/admin-actions";
 import { getSettings } from "@/lib/data";
 import { resolveImageField } from "@/lib/uploads";
 
@@ -60,6 +60,34 @@ export async function deleteOffer(id: number) {
   await db.delete(offers).where(eq(offers.id, parseId(id)));
   revalidateSite();
   redirect(adminHref("/offers?deleted=1"));
+}
+
+/* ============================ One-way drop fares =========================== */
+
+const dropFareSchema = z.object({
+  title: required("Title", 80),
+  vehicle: text(40),
+  price: requiredInt("Price", 1),
+  note: text(60),
+  sortOrder: optionalInt("Sort order"),
+});
+
+export async function saveDropFare(id: number | null, _prev: ActionState, form: FormData): Promise<ActionState> {
+  await requireAdmin();
+  const r = dropFareSchema.safeParse(formObject(form));
+  if (!r.success) return zodFail(r.error);
+  const data = { ...r.data, sortOrder: r.data.sortOrder ?? 0, active: checkbox(form, "active") };
+  if (id) await db.update(dropFares).set({ ...data, updatedAt: new Date() }).where(eq(dropFares.id, parseId(id)));
+  else await db.insert(dropFares).values(data);
+  revalidateSite();
+  redirect(adminHref("/drops?saved=1"));
+}
+
+export async function deleteDropFare(id: number) {
+  await requireAdmin();
+  await db.delete(dropFares).where(eq(dropFares.id, parseId(id)));
+  revalidateSite();
+  redirect(adminHref("/drops?deleted=1"));
 }
 
 /* ================================== FAQs ================================== */
@@ -115,6 +143,7 @@ const testimonialSchema = z.object({
   location: text(80),
   text: required("Review text", 1000),
   rating: z.preprocess((v) => (v === "" || v == null ? null : Number(v)), z.number().int().min(1).max(5).nullable()),
+  source: z.enum(["google", "direct"]).catch("google"),
   sortOrder: optionalInt("Sort order"),
 });
 
@@ -154,6 +183,17 @@ const settingsSchema = z.object({
   facebook: url,
   instagram: url,
   googleReviewUrl: url,
+  googleProfileUrl: url,
+  googleRating: z.preprocess(
+    (v) => (v === "" || v == null ? null : Number(String(v).replace(",", "."))),
+    z
+      .number({ error: "Enter a rating like 4.8." })
+      .min(1, "Google ratings are between 1 and 5.")
+      .max(5, "Google ratings are between 1 and 5.")
+      .transform((n) => Math.round(n * 10) / 10)
+      .nullable(),
+  ),
+  googleReviewCount: optionalInt("Number of reviews", 1_000_000),
 });
 
 export async function saveSettings(_prev: ActionState, form: FormData): Promise<ActionState> {
@@ -171,7 +211,7 @@ export async function saveSettings(_prev: ActionState, form: FormData): Promise<
 
 /* ======================== Quick publish / unpublish ======================= */
 
-const TOGGLE_TABLES = { offers, faqs, gallery, testimonials } as const;
+const TOGGLE_TABLES = { offers, dropFares, faqs, gallery, testimonials } as const;
 
 export async function toggleContentActive(table: keyof typeof TOGGLE_TABLES, id: number, active: boolean) {
   await requireAdmin();

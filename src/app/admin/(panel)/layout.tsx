@@ -22,6 +22,7 @@ export default async function AdminPanelLayout({ children }: { children: React.R
     { key: "dashboard", href: base, label: "Dashboard" },
     { key: "bookings", href: adminHref("/bookings"), label: "Booking requests", badge: newBookings },
     { key: "vehicles", href: adminHref("/vehicles"), label: "Vehicles & tariff" },
+    { key: "drops", href: adminHref("/drops"), label: "One-way drops" },
     { key: "categories", href: adminHref("/categories"), label: "Tour categories" },
     { key: "tours", href: adminHref("/tours"), label: "Tour & temple packages" },
     { key: "offers", href: adminHref("/offers"), label: "Offers" },

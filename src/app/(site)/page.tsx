@@ -8,6 +8,7 @@ import { WhyChooseUs } from "@/components/site/WhyChooseUs";
 import { BookingSection } from "@/components/site/BookingSection";
 import { Gallery } from "@/components/site/Gallery";
 import { Testimonials } from "@/components/site/Testimonials";
+import { DropFares } from "@/components/site/DropFares";
 import { FAQ } from "@/components/site/FAQ";
 import { Contact } from "@/components/site/Contact";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -20,14 +21,15 @@ import {
   getGallery,
   getSettings,
   getTestimonials,
+  getDropFares,
   getVehicles,
   tourStartingPrice,
 } from "@/lib/data";
 import { contactLinks } from "@/lib/contact";
-import { minPrice } from "@/lib/tariff";
+import { cheapestTariff, minPrice } from "@/lib/tariff";
 
 export default async function HomePage() {
-  const [settings, vehicles, categories, featured, offers, faqs, gallery, testimonials] = await Promise.all([
+  const [settings, vehicles, categories, featured, offers, faqs, gallery, testimonials, drops] = await Promise.all([
     getSettings(),
     getVehicles(),
     getCategories(),
@@ -36,23 +38,32 @@ export default async function HomePage() {
     getFaqs(),
     getGallery(),
     getTestimonials(),
+    getDropFares(),
   ]);
   const links = contactLinks(settings);
   const routeCount = categories.reduce((n, c) => n + c.routeCount, 0);
   const tourFrom = categories.filter((c) => c.kind === "tour" && c.startingPrice != null).map((c) => c.startingPrice!);
 
+  const airport = cheapestTariff(vehicles, "airport");
   const fares = [
     { label: "Local cab · 10 hrs", sub: "Within Coimbatore", price: minPrice(vehicles, "local"), href: "/fleet#local" },
-    { label: "Airport transfer", sub: "One-way fixed fare", price: minPrice(vehicles, "airport"), href: "/fleet#airport" },
+    { label: "Airport transfer", sub: airport ? airport.unit.charAt(0).toUpperCase() + airport.unit.slice(1) : "", price: airport?.price ?? null, href: "/fleet#airport" },
     { label: "Outstation · per day", sub: "Incl. driver bata", price: minPrice(vehicles, "outstation-day"), href: "/fleet#outstation-day" },
     { label: "Day tours", sub: "All-inclusive cab fare", price: tourFrom.length ? Math.min(...tourFrom) : null, href: "/tours" },
   ].filter((f) => f.price != null);
 
   return (
     <>
-      <Hero callHref={links.callHref} whatsappUrl={links.whatsappUrl} hours={settings.hours} fares={fares} />
+      <Hero
+        callHref={links.callHref}
+        whatsappUrl={links.whatsappUrl}
+        hours={settings.hours}
+        fares={fares}
+        googleRating={settings.googleRating != null ? { rating: settings.googleRating, count: settings.googleReviewCount } : null}
+      />
       <Services callHref={links.callHref} />
       <Offers items={offers} />
+      <DropFares items={drops} callHref={links.callHref} whatsapp={settings.whatsapp} className="bg-sand-100" />
 
       <section id="fleet" className="py-20 sm:py-28" aria-labelledby="fleet-title">
         <div className="container-x">
@@ -100,7 +111,10 @@ export default async function HomePage() {
         </section>
       )}
 
-      <Testimonials items={testimonials} reviewUrl={settings.googleReviewUrl} />
+      <Testimonials
+        items={testimonials}
+        google={{ rating: settings.googleRating, count: settings.googleReviewCount, profileUrl: settings.googleProfileUrl, reviewUrl: settings.googleReviewUrl }}
+      />
       <FAQ items={faqs} callHref={links.callHref} whatsappUrl={links.whatsappUrl} />
       <Contact settings={settings} />
     </>

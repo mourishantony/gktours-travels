@@ -81,14 +81,22 @@ export function VehicleForm({ vehicle }: { vehicle?: Vehicle }) {
           <NumberField name="km_driverBata" label="Driver bata / day (₹)" defaultValue={v?.outstationKm?.driverBata ?? 400} />
         </TariffSection>
 
-        <TariffSection name="airport_enabled" title="Airport transfer" description="One-way fixed fare" defaultEnabled={!!v?.airport}>
-          <NumberField name="airport_fare" label="Fixed fare (₹)" defaultValue={v?.airport?.fare} />
+        <TariffSection name="airport_enabled" title="Airport transfer" description="One-way: airport → hotel within a set distance, plus optional fixed-fare routes" defaultEnabled={!!v?.airport}>
+          <NumberField name="airport_hotelFare" label="Airport → hotel fare (₹)" defaultValue={v?.airport?.hotel?.fare ?? ""} hint="Leave blank if not offered." />
+          <NumberField
+            name="airport_hotelKm"
+            label="Hotel fare covers up to (km)"
+            defaultValue={v?.airport?.hotel?.km ?? 10}
+            hint="Beyond this, extra km use the Local extra-km rate above."
+          />
+          <NumberField name="airport_fare" label="Fixed fare for other routes (₹)" defaultValue={v?.airport?.routes.length ? v.airport.fare : ""} />
           <TextAreaField
             name="airport_routes"
-            label="Routes covered (one per line)"
-            defaultValue={v?.airport?.routes.join("\n") ?? "Coimbatore Airport To Hotel"}
+            label="Other routes (one per line)"
+            defaultValue={v?.airport?.routes.join("\n") ?? ""}
+            placeholder="Coimbatore Airport To Isha Yoga Center"
             rows={3}
-            className="sm:col-span-2 lg:col-span-3"
+            className="sm:col-span-2 lg:col-span-4"
           />
         </TariffSection>
       </div>

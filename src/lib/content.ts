@@ -41,7 +41,7 @@ export const SERVICES: Array<{ icon: ServiceIcon; title: string; text: string; h
   {
     icon: "plane",
     title: "Airport drop & transfer",
-    text: "Fixed one-way fares from Coimbatore Airport to your hotel, Anaikatty or Isha Yoga Center. Punctual pickups, no meter running.",
+    text: "Flat fares from Coimbatore Airport to your hotel within 10 km, then a simple per-km rate. Punctual pickups, fares agreed up front.",
     href: "/fleet#airport",
     cta: "See airport fares",
   },

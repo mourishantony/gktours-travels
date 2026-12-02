@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import type { SiteSettings } from "@/db/schema";
 import { Logo } from "@/components/ui/Logo";
-import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "@/components/ui/BrandIcons";
+import { FacebookIcon, GoogleIcon, InstagramIcon, WhatsAppIcon } from "@/components/ui/BrandIcons";
 import { NAV_LINKS, SERVICES } from "@/lib/content";
 import { contactLinks } from "@/lib/contact";
 
@@ -12,6 +12,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
     settings.facebook && { href: settings.facebook, label: "Facebook", Icon: FacebookIcon },
     settings.instagram && { href: settings.instagram, label: "Instagram", Icon: InstagramIcon },
     whatsappUrl && { href: whatsappUrl, label: "WhatsApp", Icon: WhatsAppIcon },
+    (settings.googleProfileUrl || settings.googleReviewUrl) && { href: settings.googleProfileUrl || settings.googleReviewUrl, label: "Google reviews", Icon: GoogleIcon },
   ].filter(Boolean) as Array<{ href: string; label: string; Icon: typeof WhatsAppIcon }>;
 
   return (
