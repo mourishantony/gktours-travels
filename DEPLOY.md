@@ -50,10 +50,17 @@ The tunnel means **no open ports and no SSL certificates on the server**. The VM
 2. **Compute → Instances → Create instance**:
    - **Image:** Canonical Ubuntu 24.04.
    - **Shape:** Ampere `VM.Standard.A1.Flex`, 2 OCPU / 12 GB (shows "Always Free-eligible").
-     - If you see *Out of host capacity*, try another availability domain or retry later.
-     - Or use `VM.Standard.E2.1.Micro` (1 GB RAM; then add swap in step 4).
+     - If you see *Out of capacity*, use the fixes in order:
+       1. Upgrade to Pay As You Go first (item 3 below). Wait until the account shows *Pay As You Go*, then retry.
+       2. Retry with **1 OCPU / 6 GB**, which is plenty for this site. Try at different times, e.g. early morning IST.
+       3. Still failing? Create **`VM.Standard.E2.1.Micro`** (AMD, 1 GB RAM, also Always Free) and carry on. It handles 1,000 visitors a day; only builds are slower. Add the swap in step 4, and pick the x86 Ubuntu image (the console switches it for you).
+       4. Optional: auto-retry A1 from **Cloud Shell** with [`scripts/server/oci-retry-a1.sh`](scripts/server/oci-retry-a1.sh). Upload it and `gk-oracle.pub` to Cloud Shell, then run `bash oci-retry-a1.sh`.
    - **Networking:** default VCN, with **Assign a public IPv4 address** ticked.
    - **SSH keys:** "Generate a key pair", and **download the private key**. Save it as `C:\Users\<you>\.ssh\gk-oracle.key`.
+     - Retrying the wizard generates a new key. To keep one key, make its public half once and choose **Upload public key** each time:
+       ```powershell
+       ssh-keygen -y -f $HOME\.ssh\gk-oracle.key | Out-File -Encoding ascii $HOME\.ssh\gk-oracle.pub
+       ```
 3. **Avoid "idle" shutdown:** Oracle may reclaim Always Free VMs whose CPU, network and memory all stay under 20% for 7 days, and a small website usually does.
    - **Fix:** upgrade the account to **Pay As You Go** using the *Upgrade* banner in the Console. Always Free resources stay ₹0. Only resources beyond the free limits are billed. The card may show a temporary authorisation hold.
    - Then add a **Budget** (Billing → Budgets) with an alert at ₹100, so any surprise charge emails you.
