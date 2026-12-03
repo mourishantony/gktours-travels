@@ -15,7 +15,7 @@ Group=gk
 WorkingDirectory=/srv/gk/app
 Environment=NODE_ENV=production
 # Listens on localhost only; the public reaches it through the Cloudflare Tunnel.
-ExecStart=/usr/bin/node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start -H localhost -p 3000
 Restart=always
 RestartSec=5
 

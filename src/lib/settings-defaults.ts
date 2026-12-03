@@ -7,8 +7,8 @@ import type { SiteSettings } from "@/db/schema";
 export const DEFAULT_SETTINGS: SiteSettings = {
   businessName: "GK Tours & Travels",
   tagline: "Travel & Cab Services in Coimbatore",
-  phone: "+91 82204 97175",
-  whatsapp: "+91 82204 97175",
+  phone: "+91 70947 60408",
+  whatsapp: "+91 70947 60408",
   email: "",
   address: "386, Poonga Nagar, Civil Aerodrome Post, Peelamedu, Coimbatore – 641014",
   city: "Coimbatore, Tamil Nadu",
