@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Clock, Mail, MapPin, Phone, SquareTerminal } from "lucide-react";
 import type { SiteSettings } from "@/db/schema";
 import { Logo } from "@/components/ui/Logo";
 import { FacebookIcon, GoogleIcon, InstagramIcon, WhatsAppIcon } from "@/components/ui/BrandIcons";
@@ -117,14 +117,41 @@ export function Footer({ settings }: { settings: SiteSettings }) {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-x flex flex-col gap-2 py-6 text-xs text-ink-400 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} GK Tours &amp; Travels. All rights reserved.</p>
-          <p className="flex flex-wrap gap-x-4 gap-y-1">
-            <span>Doorstep pickup &amp; drop across Tamil Nadu</span>
-            <Link href="/credits" className="underline-offset-4 hover:text-saffron-300 hover:underline">
-              Photo credits
-            </Link>
-          </p>
+        {/* Stacked and centred below lg; lg:pr-28 keeps the badge clear of the floating WhatsApp/Call buttons. */}
+        <div className="container-x flex flex-col items-center gap-5 py-7 text-center text-xs text-ink-400 lg:flex-row lg:justify-between lg:pr-28 lg:text-left 2xl:pr-8">
+          <div className="space-y-1.5">
+            <p className="text-sm text-ink-300">© {new Date().getFullYear()} GK Tours &amp; Travels. All rights reserved.</p>
+            <p className="flex flex-wrap justify-center gap-x-4 gap-y-1 lg:justify-start">
+              <span>Doorstep pickup &amp; drop across Tamil Nadu</span>
+              <Link href="/credits" className="underline-offset-4 hover:text-saffron-300 hover:underline">
+                Photo credits
+              </Link>
+            </p>
+          </div>
+
+          {/* Developer credit. No "noreferrer", so visits show up in the developer site's analytics. */}
+          <a
+            href="https://freelance-website-nu-inky.vercel.app/"
+            target="_blank"
+            rel="noopener"
+            aria-label="Developed by Mourish Antony C (opens in a new tab)"
+            className="group inline-flex shrink-0 flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-xl border border-saffron-500/40 bg-white/[0.03] px-4 py-2.5 text-sm text-ink-200 transition-colors hover:border-saffron-400 hover:bg-saffron-500/10"
+          >
+            {/* Two unbreakable halves: on very narrow phones they stack instead of splitting words. */}
+            <span className="inline-flex items-center gap-2.5 whitespace-nowrap">
+              <SquareTerminal className="size-4 text-saffron-400" aria-hidden="true" />
+              Developed by
+            </span>
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+              <span className="font-bold tracking-wide text-saffron-400 uppercase underline decoration-saffron-400/60 decoration-dotted underline-offset-4 group-hover:text-saffron-300">
+                Mourish Antony C
+              </span>
+              <ArrowUpRight
+                className="size-3.5 text-saffron-400/70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </span>
+          </a>
         </div>
       </div>
     </footer>
