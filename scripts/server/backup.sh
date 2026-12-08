@@ -9,6 +9,7 @@ DEST="$ROOT/backups"
 STAMP="$(date +%F-%H%M)"
 
 mkdir -p "$DEST"
+cd "$ROOT"   # gk can't read the caller's home folder; find needs a readable working directory
 # .backup takes a consistent copy even while the site is writing to the database.
 sqlite3 "$ROOT/data/gk.db" ".backup '$DEST/gk-$STAMP.db'"
 tar -czf "$DEST/uploads-$STAMP.tar.gz" -C "$ROOT" uploads

@@ -5,6 +5,7 @@
 set -euo pipefail
 
 APP="/srv/gk/app"
+cd "$APP"   # gk can't read the caller's home folder
 as_gk() { sudo -u gk -H bash -lc "cd '$APP' && $*"; }
 
 echo "→ Backing up database and uploads"
